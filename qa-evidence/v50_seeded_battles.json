@@ -1,0 +1,583 @@
+{
+ "suite": "v50_seeded_battle_suite",
+ "engine": "v45-engine.js",
+ "engineSha256": "cd928f18af8d05ea31c672ec98dacea6942028ca519269ccdaa6734fa1038514",
+ "samplesPerPlan": 12,
+ "ranks": [
+  1,
+  4,
+  8
+ ],
+ "decks": [
+  {
+   "name": "Balanced",
+   "cards": "v,v,v,b,b,r,r,s,s,f,f,g,t,l,a,a,a,m,w,w,h,c,p,e"
+  },
+  {
+   "name": "Assault",
+   "cards": "v,v,v,s,s,s,k,k,k,d,d,d,j,j,f,f,r,r,a,a,a,q,q,q"
+  },
+  {
+   "name": "Fortress",
+   "cards": "b,b,b,g,g,g,p,p,p,j,j,v,v,v,r,r,c,c,w,w,w,h,h,x"
+  },
+  {
+   "name": "Arcane",
+   "cards": "r,r,r,c,c,c,p,p,p,d,d,d,b,b,v,v,a,a,a,m,m,i,i,n"
+  },
+  {
+   "name": "Skirmish",
+   "cards": "f,f,f,s,s,s,k,k,k,d,d,r,r,r,v,v,l,j,q,q,e,e,a,a"
+  },
+  {
+   "name": "Echo",
+   "cards": "v,v,o,o,o,z,z,z,p,p,b,b,r,r,d,d,y,y,C,C,E,E,q,x"
+  },
+  {
+   "name": "Ritual",
+   "cards": "v,v,v,B,B,B,y,y,A,A,o,o,j,j,t,l,F,F,C,C,D,D,G,w"
+  },
+  {
+   "name": "Astral",
+   "cards": "v,v,v,b,b,r,r,s,s,f,f,g,c,j,p,k,H,H,I,I,J,J,K,K"
+  },
+  {
+   "name": "Coverage-1",
+   "cards": "M,M,N,N,O,O,P,P,Q,Q,R,R,S,S,T,T,U,V,W,X,ac,ad,v,b"
+  },
+  {
+   "name": "Coverage-2",
+   "cards": "Y,Y,Z,Z,aa,aa,ab,ab,ag,ag,ah,ah,ai,ai,aj,aj,ae,af,v,b,r,s,f,a"
+  }
+ ],
+ "seedRule": "qaBalance sampleSeed=0x123ad+seed*137+id[0]*991+id[1]*163, seed=1..samples; deck and rank vary the state",
+ "games": 10800,
+ "wins": 7733,
+ "winRate": 0.716,
+ "cardCoverage": {
+  "inTestedDecks": 60,
+  "catalogue": 60,
+  "missing": []
+ },
+ "errors": [],
+ "invalidOrUnfinished": [],
+ "perMission": {
+  "v1": {
+   "games": 720,
+   "wins": 260
+  },
+  "v2": {
+   "games": 720,
+   "wins": 676
+  },
+  "v3": {
+   "games": 720,
+   "wins": 720
+  },
+  "f1": {
+   "games": 720,
+   "wins": 720
+  },
+  "f2": {
+   "games": 720,
+   "wins": 620
+  },
+  "f3": {
+   "games": 720,
+   "wins": 688
+  },
+  "e1": {
+   "games": 720,
+   "wins": 441
+  },
+  "e2": {
+   "games": 720,
+   "wins": 720
+  },
+  "e3": {
+   "games": 720,
+   "wins": 420
+  },
+  "r1": {
+   "games": 720,
+   "wins": 395
+  },
+  "r2": {
+   "games": 720,
+   "wins": 527
+  },
+  "r3": {
+   "games": 720,
+   "wins": 512
+  },
+  "t1": {
+   "games": 720,
+   "wins": 370
+  },
+  "t2": {
+   "games": 720,
+   "wins": 343
+  },
+  "t3": {
+   "games": 720,
+   "wins": 321
+  }
+ },
+ "runs": [
+  {
+   "deck": "Balanced",
+   "rank": 1,
+   "pass": true,
+   "games": 360,
+   "wins": 223,
+   "errors": 0,
+   "actions": {
+    "spells": 2273,
+    "mythicSummons": 482,
+    "normalSummons": 3625,
+    "moves": 3759,
+    "attacks": 6032
+   }
+  },
+  {
+   "deck": "Balanced",
+   "rank": 4,
+   "pass": true,
+   "games": 360,
+   "wins": 346,
+   "errors": 0,
+   "actions": {
+    "spells": 1793,
+    "mythicSummons": 373,
+    "normalSummons": 2439,
+    "moves": 3480,
+    "attacks": 5136
+   }
+  },
+  {
+   "deck": "Balanced",
+   "rank": 8,
+   "pass": true,
+   "games": 360,
+   "wins": 359,
+   "errors": 0,
+   "actions": {
+    "spells": 1386,
+    "mythicSummons": 263,
+    "normalSummons": 1877,
+    "moves": 2947,
+    "attacks": 3780
+   }
+  },
+  {
+   "deck": "Assault",
+   "rank": 1,
+   "pass": true,
+   "games": 360,
+   "wins": 158,
+   "errors": 0,
+   "actions": {
+    "spells": 955,
+    "mythicSummons": 0,
+    "normalSummons": 4271,
+    "moves": 3145,
+    "attacks": 4413
+   }
+  },
+  {
+   "deck": "Assault",
+   "rank": 4,
+   "pass": true,
+   "games": 360,
+   "wins": 263,
+   "errors": 0,
+   "actions": {
+    "spells": 895,
+    "mythicSummons": 0,
+    "normalSummons": 3592,
+    "moves": 3666,
+    "attacks": 5787
+   }
+  },
+  {
+   "deck": "Assault",
+   "rank": 8,
+   "pass": true,
+   "games": 360,
+   "wins": 357,
+   "errors": 0,
+   "actions": {
+    "spells": 1028,
+    "mythicSummons": 0,
+    "normalSummons": 2165,
+    "moves": 3086,
+    "attacks": 4035
+   }
+  },
+  {
+   "deck": "Fortress",
+   "rank": 1,
+   "pass": true,
+   "games": 360,
+   "wins": 174,
+   "errors": 0,
+   "actions": {
+    "spells": 1600,
+    "mythicSummons": 0,
+    "normalSummons": 4779,
+    "moves": 3810,
+    "attacks": 8760
+   }
+  },
+  {
+   "deck": "Fortress",
+   "rank": 4,
+   "pass": true,
+   "games": 360,
+   "wins": 268,
+   "errors": 0,
+   "actions": {
+    "spells": 1363,
+    "mythicSummons": 0,
+    "normalSummons": 3886,
+    "moves": 4077,
+    "attacks": 9865
+   }
+  },
+  {
+   "deck": "Fortress",
+   "rank": 8,
+   "pass": true,
+   "games": 360,
+   "wins": 339,
+   "errors": 0,
+   "actions": {
+    "spells": 819,
+    "mythicSummons": 0,
+    "normalSummons": 2438,
+    "moves": 3572,
+    "attacks": 6286
+   }
+  },
+  {
+   "deck": "Arcane",
+   "rank": 1,
+   "pass": true,
+   "games": 360,
+   "wins": 210,
+   "errors": 0,
+   "actions": {
+    "spells": 2025,
+    "mythicSummons": 0,
+    "normalSummons": 4214,
+    "moves": 3365,
+    "attacks": 5775
+   }
+  },
+  {
+   "deck": "Arcane",
+   "rank": 4,
+   "pass": true,
+   "games": 360,
+   "wins": 353,
+   "errors": 0,
+   "actions": {
+    "spells": 1655,
+    "mythicSummons": 0,
+    "normalSummons": 2542,
+    "moves": 3226,
+    "attacks": 5033
+   }
+  },
+  {
+   "deck": "Arcane",
+   "rank": 8,
+   "pass": true,
+   "games": 360,
+   "wins": 358,
+   "errors": 0,
+   "actions": {
+    "spells": 1292,
+    "mythicSummons": 0,
+    "normalSummons": 1957,
+    "moves": 2684,
+    "attacks": 3553
+   }
+  },
+  {
+   "deck": "Skirmish",
+   "rank": 1,
+   "pass": true,
+   "games": 360,
+   "wins": 153,
+   "errors": 0,
+   "actions": {
+    "spells": 973,
+    "mythicSummons": 128,
+    "normalSummons": 4069,
+    "moves": 3182,
+    "attacks": 4684
+   }
+  },
+  {
+   "deck": "Skirmish",
+   "rank": 4,
+   "pass": true,
+   "games": 360,
+   "wins": 284,
+   "errors": 0,
+   "actions": {
+    "spells": 1201,
+    "mythicSummons": 161,
+    "normalSummons": 3342,
+    "moves": 3768,
+    "attacks": 6085
+   }
+  },
+  {
+   "deck": "Skirmish",
+   "rank": 8,
+   "pass": true,
+   "games": 360,
+   "wins": 359,
+   "errors": 0,
+   "actions": {
+    "spells": 1060,
+    "mythicSummons": 96,
+    "normalSummons": 2023,
+    "moves": 3072,
+    "attacks": 4073
+   }
+  },
+  {
+   "deck": "Echo",
+   "rank": 1,
+   "pass": true,
+   "games": 360,
+   "wins": 150,
+   "errors": 0,
+   "actions": {
+    "spells": 1087,
+    "mythicSummons": 0,
+    "normalSummons": 4513,
+    "moves": 3479,
+    "attacks": 7413
+   }
+  },
+  {
+   "deck": "Echo",
+   "rank": 4,
+   "pass": true,
+   "games": 360,
+   "wins": 257,
+   "errors": 0,
+   "actions": {
+    "spells": 999,
+    "mythicSummons": 0,
+    "normalSummons": 3766,
+    "moves": 3748,
+    "attacks": 9296
+   }
+  },
+  {
+   "deck": "Echo",
+   "rank": 8,
+   "pass": true,
+   "games": 360,
+   "wins": 347,
+   "errors": 0,
+   "actions": {
+    "spells": 533,
+    "mythicSummons": 0,
+    "normalSummons": 2355,
+    "moves": 3226,
+    "attacks": 5880
+   }
+  },
+  {
+   "deck": "Ritual",
+   "rank": 1,
+   "pass": true,
+   "games": 360,
+   "wins": 155,
+   "errors": 0,
+   "actions": {
+    "spells": 695,
+    "mythicSummons": 335,
+    "normalSummons": 3096,
+    "moves": 3585,
+    "attacks": 5315
+   }
+  },
+  {
+   "deck": "Ritual",
+   "rank": 4,
+   "pass": true,
+   "games": 360,
+   "wins": 227,
+   "errors": 0,
+   "actions": {
+    "spells": 670,
+    "mythicSummons": 343,
+    "normalSummons": 2946,
+    "moves": 4197,
+    "attacks": 6936
+   }
+  },
+  {
+   "deck": "Ritual",
+   "rank": 8,
+   "pass": true,
+   "games": 360,
+   "wins": 330,
+   "errors": 0,
+   "actions": {
+    "spells": 551,
+    "mythicSummons": 286,
+    "normalSummons": 2397,
+    "moves": 4173,
+    "attacks": 5796
+   }
+  },
+  {
+   "deck": "Astral",
+   "rank": 1,
+   "pass": true,
+   "games": 360,
+   "wins": 157,
+   "errors": 0,
+   "actions": {
+    "spells": 1577,
+    "mythicSummons": 0,
+    "normalSummons": 4382,
+    "moves": 3473,
+    "attacks": 6208
+   }
+  },
+  {
+   "deck": "Astral",
+   "rank": 4,
+   "pass": true,
+   "games": 360,
+   "wins": 264,
+   "errors": 0,
+   "actions": {
+    "spells": 2029,
+    "mythicSummons": 0,
+    "normalSummons": 3873,
+    "moves": 4021,
+    "attacks": 7583
+   }
+  },
+  {
+   "deck": "Astral",
+   "rank": 8,
+   "pass": true,
+   "games": 360,
+   "wins": 356,
+   "errors": 0,
+   "actions": {
+    "spells": 1254,
+    "mythicSummons": 0,
+    "normalSummons": 2300,
+    "moves": 3137,
+    "attacks": 4781
+   }
+  },
+  {
+   "deck": "Coverage-1",
+   "rank": 1,
+   "pass": true,
+   "games": 360,
+   "wins": 123,
+   "errors": 0,
+   "actions": {
+    "spells": 474,
+    "mythicSummons": 0,
+    "normalSummons": 4195,
+    "moves": 3024,
+    "attacks": 5189
+   }
+  },
+  {
+   "deck": "Coverage-1",
+   "rank": 4,
+   "pass": true,
+   "games": 360,
+   "wins": 166,
+   "errors": 0,
+   "actions": {
+    "spells": 560,
+    "mythicSummons": 0,
+    "normalSummons": 4194,
+    "moves": 3680,
+    "attacks": 7612
+   }
+  },
+  {
+   "deck": "Coverage-1",
+   "rank": 8,
+   "pass": true,
+   "games": 360,
+   "wins": 324,
+   "errors": 0,
+   "actions": {
+    "spells": 417,
+    "mythicSummons": 0,
+    "normalSummons": 2816,
+    "moves": 3961,
+    "attacks": 6570
+   }
+  },
+  {
+   "deck": "Coverage-2",
+   "rank": 1,
+   "pass": true,
+   "games": 360,
+   "wins": 140,
+   "errors": 0,
+   "actions": {
+    "spells": 374,
+    "mythicSummons": 0,
+    "normalSummons": 4643,
+    "moves": 3187,
+    "attacks": 6077
+   }
+  },
+  {
+   "deck": "Coverage-2",
+   "rank": 4,
+   "pass": true,
+   "games": 360,
+   "wins": 202,
+   "errors": 0,
+   "actions": {
+    "spells": 373,
+    "mythicSummons": 0,
+    "normalSummons": 4406,
+    "moves": 4011,
+    "attacks": 8556
+   }
+  },
+  {
+   "deck": "Coverage-2",
+   "rank": 8,
+   "pass": true,
+   "games": 360,
+   "wins": 331,
+   "errors": 0,
+   "actions": {
+    "spells": 352,
+    "mythicSummons": 0,
+    "normalSummons": 2650,
+    "moves": 3567,
+    "attacks": 5823
+   }
+  }
+ ],
+ "storage": "fresh in-memory Map supplied by this harness (mirrors the qa-v39.html memory shim); no browser or player storage exists in this process",
+ "isolatedKeysWritten": [
+  "aether-dominion-v04"
+ ],
+ "seconds": 25.2
+}

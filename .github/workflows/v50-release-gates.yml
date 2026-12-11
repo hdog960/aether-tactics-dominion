@@ -1,0 +1,51 @@
+name: Dominion v5.0 release gates
+on:
+  push:
+    branches: ['release/**']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions: {contents: read}
+jobs:
+  rules-and-simulation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - run: node tools/v464_rules_qa.mjs
+      - run: node tools/v470_network_qa.mjs
+      - run: node tools/v471_network_qa.mjs
+      - run: node tools/v464_release_guard.mjs
+      - run: node tools/v470_release_guard.mjs
+      - run: node tools/v471_release_guard.mjs
+      - run: node tools/v472_release_guard.mjs
+      - name: Production and QA mirrors are byte-identical
+        run: |
+          cmp v45-engine.js v45-qa-engine.js
+          cmp v45-scene.js v45-qa-scene.js
+      - name: Seeded solo battles (1,000+ required, 0 invalid)
+        run: node tools/v50_seeded_battle_suite.mjs --out qa-evidence/ci_v50_seeded_battles.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v50-seeded-battles
+          path: qa-evidence/ci_v50_seeded_battles.json
+          if-no-files-found: ignore
+          retention-days: 14
+  mobile-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - run: npm install --no-save playwright@1.58.2
+      - run: npx playwright install --with-deps chromium
+      - run: python3 -m http.server 8000 --bind 127.0.0.1 >/tmp/dominion-v50.log 2>&1 &
+      - run: node tools/v464_browser_qa.mjs
+      - run: node tools/v470_browser_qa.mjs
+      - run: node tools/v471_browser_qa.mjs
+      - run: node tools/v472_handshake_browser_qa.mjs
+      - run: node tools/v458_real_art_acceptance.mjs
