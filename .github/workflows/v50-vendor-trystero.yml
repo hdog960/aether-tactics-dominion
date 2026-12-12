@@ -6,21 +6,28 @@ on:
     branches: ['release/**']
     paths: ['.github/workflows/v50-vendor-trystero.yml']
   workflow_dispatch:
-permissions: {contents: read}
+permissions: {contents: write}
 jobs:
   bundle:
     runs-on: ubuntu-24.04
     steps:
+      - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: {node-version: '22'}
       - name: Bundle
         run: |
-          mkdir b && cd b && npm init -y >/dev/null
+          mkdir -p /tmp/b out && cd /tmp/b && npm init -y >/dev/null
           npm install --no-audit --no-fund trystero@0.26.0 esbuild@0.24.2
           echo "export {joinRoom, selfId} from 'trystero';" > entry.mjs
-          npx esbuild entry.mjs --bundle --format=esm --platform=browser --target=es2020 --minify --legal-comments=eof --outfile=../out/trystero-0.26.0.min.mjs
-          cp node_modules/trystero/LICENSE ../out/TRYSTERO_LICENSE.txt 2>/dev/null || cp node_modules/trystero/license* ../out/TRYSTERO_LICENSE.txt
-          node -e "const p=require('./package-lock.json').packages;const o={};for(const[k,v]of Object.entries(p)){if(k&&!k.includes('esbuild'))o[k.replace(/^node_modules\//,'')]={version:v.version,license:v.license,integrity:v.integrity}}require('fs').writeFileSync('../out/trystero-0.26.0.deps.json',JSON.stringify(o,null,1))"
-          cd ../out && sha256sum * > SHA256SUMS && ls -la && cat SHA256SUMS
-      - uses: actions/upload-artifact@v4
-        with: {name: trystero-0.26.0-vendor, path: out/, retention-days: 30}
+          npx esbuild entry.mjs --bundle --format=esm --platform=browser --target=es2020 --minify --legal-comments=eof --outfile=$GITHUB_WORKSPACE/out/trystero-0.26.0.min.mjs
+          cp node_modules/trystero/LICENSE $GITHUB_WORKSPACE/out/TRYSTERO_LICENSE.txt 2>/dev/null || cp node_modules/trystero/license* $GITHUB_WORKSPACE/out/TRYSTERO_LICENSE.txt
+          node -e "const p=require('./package-lock.json').packages;const o={};for(const[k,v]of Object.entries(p)){if(k&&!k.includes('esbuild'))o[k.replace(/^node_modules\//,'')]={version:v.version,license:v.license,integrity:v.integrity}}require('fs').writeFileSync(process.env.GITHUB_WORKSPACE+'/out/trystero-0.26.0.deps.json',JSON.stringify(o,null,1))"
+          cd $GITHUB_WORKSPACE/out && sha256sum * > SHA256SUMS && ls -la && cat SHA256SUMS
+      - name: Commit bundle to vendor/
+        run: |
+          mkdir -p vendor && cp out/* vendor/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add vendor
+          git diff --cached --quiet && echo "unchanged" || git commit -m "CI: vendor trystero 0.26.0 ES module bundle (D-001) [skip ci]"
+          git push
