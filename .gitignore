@@ -2,3 +2,4 @@ node_modules
 # Screenshots written by browser QA suites (evidence, not game assets)
 art/v4*-*px.png
 art/v4*-*.png.tmp
+__pycache__/
