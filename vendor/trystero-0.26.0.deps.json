@@ -1,0 +1,22 @@
+{
+ "@noble/secp256k1": {
+  "version": "3.3.0",
+  "license": "MIT",
+  "integrity": "sha512-CK4x4wbZ69I1EoRMb4gtKlRXUwcRliCyuXfdwv93zcj8a9Ghn0JO+Ro8DB8GF+b4wh8wQE7rD6/BMqSxg15VWQ=="
+ },
+ "@trystero-p2p/core": {
+  "version": "0.26.0",
+  "license": "MIT",
+  "integrity": "sha512-CZpeXPgfbDdFKrGxfD98F9tn/fTjya4mQ2o/Ax6H0qpBaJXCBz5+jyPtjsYEPAAcKRK/btOatCetFiQ5qIMCOA=="
+ },
+ "@trystero-p2p/nostr": {
+  "version": "0.26.0",
+  "license": "MIT",
+  "integrity": "sha512-HArp9fonBkqFZgw3U2D823fCePQv7haKkvjtwbGRkWzy+Wo9G3cCDEnG/GENDWwzERHrhRcRacpFsFt4JpwRJQ=="
+ },
+ "trystero": {
+  "version": "0.26.0",
+  "license": "MIT",
+  "integrity": "sha512-M6NsoGmAkAy72K4YiPj0iGbd9hyuAGJpIBm0wL6f0g6bP/nCsMtbJKM8VpcxexK61HaQ5q5KDVnqFZogXGIolQ=="
+ }
+}
