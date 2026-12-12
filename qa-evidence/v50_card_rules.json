@@ -1,0 +1,958 @@
+{
+ "suite": "v50_card_rules_qa",
+ "cards": 60,
+ "catalogue": 60,
+ "passed": 60,
+ "exactPrintedCost": 58,
+ "discounted": [
+  {
+   "card": "d",
+   "cost": 2,
+   "charged": 1
+  },
+  {
+   "card": "F",
+   "cost": 3,
+   "charged": 1
+  }
+ ],
+ "failed": [],
+ "results": [
+  {
+   "card": "v",
+   "name": "Aeth Vanguard",
+   "kind": "creature",
+   "checks": {
+    "refusedWhenShort": true,
+    "playsOnLegalTarget": true,
+    "leavesHand": true,
+    "chargesAtMostCost": true,
+    "recordedAsUsed": true,
+    "creatureOnBoard": true,
+    "printedStats": true,
+    "invariantsHold": true
+   },
+   "pass": true
+  },
+  {
+   "card": "b",
+   "name": "Prism Bulwark",
+   "kind": "creature",
+   "checks": {
+    "refusedWhenShort": true,
+    "playsOnLegalTarget": true,
+    "leavesHand": true,
+    "chargesAtMostCost": true,
+    "recordedAsUsed": true,
+    "creatureOnBoard": true,
+    "printedStats": true,
+    "invariantsHold": true
+   },
+   "pass": true
+  },
+  {
+   "card": "r",
+   "name": "Dawn Ranger",
+   "kind": "creature",
+   "checks": {
+    "refusedWhenShort": true,
+    "playsOnLegalTarget": true,
+    "leavesHand": true,
+    "chargesAtMostCost": true,
+    "recordedAsUsed": true,
+    "creatureOnBoard": true,
+    "printedStats": true,
+    "invariantsHold": true
+   },
+   "pass": true
+  },
+  {
+   "card": "s",
+   "name": "Rift Stalker",
+   "kind": "creature",
+   "checks": {
+    "refusedWhenShort": true,
+    "playsOnLegalTarget": true,
+    "leavesHand": true,
+    "chargesAtMostCost": true,
+    "recordedAsUsed": true,
+    "creatureOnBoard": true,
+    "printedStats": true,
+    "invariantsHold": true
+   },
+   "pass": true
+  },
+  {
+   "card": "f",
+   "name": "Sky Manta",
+   "kind": "creature",
+   "checks": {
+    "refusedWhenShort": true,
+    "playsOnLegalTarget": true,
+    "leavesHand": true,
+    "chargesAtMostCost": true,
+    "recordedAsUsed": true,
+    "creatureOnBoard": true,
+    "printedStats": true,
+    "invariantsHold": true
+   },
+   "pass": true
+  },
+  {
+   "card": "g",
+   "name": "Obsidian Golem",
+   "kind": "creature",
+   "checks": {
+    "refusedWhenShort": true,
+    "playsOnLegalTarget": true,
+    "leavesHand": true,
+    "chargesAtMostCost": true,
+    "recordedAsUsed": true,
+    "creatureOnBoard": true,
+    "printedStats": true,
+    "invariantsHold": true
+   },
+   "pass": true
+  },
+  {
+   "card": "t",
+   "name": "Aether Titan",
+   "kind": "mythic",
+   "checks": {
+    "refusedWhenShort": true,
+    "playsOnLegalTarget": true,
+    "leavesHand": true,
+    "chargesAtMostCost": true,
+    "recordedAsUsed": true,
+    "creatureOnBoard": true,
+    "printedStats": true,
+    "tributesConsumed": true,
+    "invariantsHold": true
+   },
+   "pass": true
+  },
+  {
+   "card": "l",
+   "name": "Abyssal Leviathan",
+   "kind": "mythic",
+   "checks": {
+    "refusedWhenShort": true,
+    "playsOnLegalTarget": true,
+    "leavesHand": true,
+    "chargesAtMostCost": true,
+    "recordedAsUsed": true,
+    "creatureOnBoard": true,
+    "printedStats": true,
+    "tributesConsumed": true,
+    "invariantsHold": true
+   },
+   "pass": true
+  },
+  {
+   "card": "a",
+   "name": "Rift Barrage",
+   "kind": "spell",
+   "checks": {
+    "refusedWhenShort": true,
+    "playsOnLegalTarget": true,
+    "leavesHand": true,
+    "chargesAtMostCost": true,
+    "recordedAsUsed": true,
+    "spellChangesState": true,
+    "invariantsHold": true
+   },
+   "pass": true
+  },
+  {
+   "card": "m",
+   "name": "Planar Meteor",
+   "kind": "spell",
+   "checks": {
+    "refusedWhenShort": true,
+    "playsOnLegalTarget": true,
+    "leavesHand": true,
+    "chargesAtMostCost": true,
+    "recordedAsUsed": true,
+    "spellChangesState": true,
+    "invariantsHold": true
+   },
+   "pass": true
+  },
+  {
+   "card": "w",
+   "name": "Prismatic Ward",
+   "kind": "spell",
+   "checks": {
+    "refusedWhenShort": true,
+    "playsOnLegalTarget": true,
+    "leavesHand": true,
+    "chargesAtMostCost": true,
+    "recordedAsUsed": true,
+    "spellChangesState": true,
+    "invariantsHold": true
+   },
+   "pass": true
+  },
+  {
+   "card": "h",
+   "name": "Aeth Renewal",
+   "kind": "spell",
+   "checks": {
+    "refusedWhenShort": true,
+    "playsOnLegalTarget": true,
+    "leavesHand": true,
+    "chargesAtMostCost": true,
+    "recordedAsUsed": true,
+    "spellChangesState": true,
+    "invariantsHold": true
+   },
+   "pass": true
+  },
+  {
+   "card": "c",
+   "name": "Ember Adept",
+   "kind": "creature",
+   "checks": {
+    "refusedWhenShort": true,
+    "playsOnLegalTarget": true,
+    "leavesHand": true,
+    "chargesAtMostCost": true,
+    "recordedAsUsed": true,
+    "creatureOnBoard": true,
+    "printedStats": true,
+    "invariantsHold": true
+   },
+   "pass": true
+  },
+  {
+   "card": "j",
+   "name": "Thorn Warden",
+   "kind": "creature",
+   "checks": {
+    "refusedWhenShort": true,
+    "playsOnLegalTarget": true,
+    "leavesHand": true,
+    "chargesAtMostCost": true,
+    "recordedAsUsed": true,
+    "creatureOnBoard": true,
+    "printedStats": true,
+    "invariantsHold": true
+   },
+   "pass": true
+  },
+  {
+   "card": "p",
+   "name": "Tidecaller",
+   "kind": "creature",
+   "checks": {
+    "refusedWhenShort": true,
+    "playsOnLegalTarget": true,
+    "leavesHand": true,
+    "chargesAtMostCost": true,
+    "recordedAsUsed": true,
+    "creatureOnBoard": true,
+    "printedStats": true,
+    "invariantsHold": true
+   },
+   "pass": true
+  },
+  {
+   "card": "k",
+   "name": "Storm Lancer",
+   "kind": "creature",
+   "checks": {
+    "refusedWhenShort": true,
+    "playsOnLegalTarget": true,
+    "leavesHand": true,
+    "chargesAtMostCost": true,
+    "recordedAsUsed": true,
+    "creatureOnBoard": true,
+    "printedStats": true,
+    "invariantsHold": true
+   },
+   "pass": true
+  },
+  {
+   "card": "d",
+   "name": "Wisp Familiar",
+   "kind": "creature",
+   "checks": {
+    "refusedWhenShort": true,
+    "playsOnLegalTarget": true,
+    "leavesHand": true,
+    "chargesAtMostCost": true,
+    "recordedAsUsed": true,
+    "creatureOnBoard": true,
+    "printedStats": true,
+    "invariantsHold": true
+   },
+   "pass": true
+  },
+  {
+   "card": "q",
+   "name": "Quickstep",
+   "kind": "spell",
+   "checks": {
+    "refusedWhenShort": true,
+    "playsOnLegalTarget": true,
+    "leavesHand": true,
+    "chargesAtMostCost": true,
+    "recordedAsUsed": true,
+    "spellChangesState": true,
+    "invariantsHold": true
+   },
+   "pass": true
+  },
+  {
+   "card": "e",
+   "name": "Frostbind",
+   "kind": "spell",
+   "checks": {
+    "refusedWhenShort": true,
+    "playsOnLegalTarget": true,
+    "leavesHand": true,
+    "chargesAtMostCost": true,
+    "recordedAsUsed": true,
+    "spellChangesState": true,
+    "invariantsHold": true
+   },
+   "pass": true
+  },
+  {
+   "card": "i",
+   "name": "Ember Sigil",
+   "kind": "spell",
+   "checks": {
+    "refusedWhenShort": true,
+    "playsOnLegalTarget": true,
+    "leavesHand": true,
+    "chargesAtMostCost": true,
+    "recordedAsUsed": true,
+    "spellChangesState": true,
+    "invariantsHold": true
+   },
+   "pass": true
+  },
+  {
+   "card": "n",
+   "name": "Rallying Cry",
+   "kind": "spell",
+   "checks": {
+    "refusedWhenShort": true,
+    "playsOnLegalTarget": true,
+    "leavesHand": true,
+    "chargesAtMostCost": true,
+    "recordedAsUsed": true,
+    "spellChangesState": true,
+    "invariantsHold": true
+   },
+   "pass": true
+  },
+  {
+   "card": "x",
+   "name": "Purifying Rain",
+   "kind": "spell",
+   "checks": {
+    "refusedWhenShort": true,
+    "playsOnLegalTarget": true,
+    "leavesHand": true,
+    "chargesAtMostCost": true,
+    "recordedAsUsed": true,
+    "spellChangesState": true,
+    "invariantsHold": true
+   },
+   "pass": true
+  },
+  {
+   "card": "o",
+   "name": "Echo Scribe",
+   "kind": "creature",
+   "checks": {
+    "refusedWhenShort": true,
+    "playsOnLegalTarget": true,
+    "leavesHand": true,
+    "chargesAtMostCost": true,
+    "recordedAsUsed": true,
+    "creatureOnBoard": true,
+    "printedStats": true,
+    "invariantsHold": true
+   },
+   "pass": true
+  },
+  {
+   "card": "y",
+   "name": "Crypt Keeper",
+   "kind": "creature",
+   "checks": {
+    "refusedWhenShort": true,
+    "playsOnLegalTarget": true,
+    "leavesHand": true,
+    "chargesAtMostCost": true,
+    "recordedAsUsed": true,
+    "creatureOnBoard": true,
+    "printedStats": true,
+    "invariantsHold": true
+   },
+   "pass": true
+  },
+  {
+   "card": "z",
+   "name": "Rune Conductor",
+   "kind": "creature",
+   "checks": {
+    "refusedWhenShort": true,
+    "playsOnLegalTarget": true,
+    "leavesHand": true,
+    "chargesAtMostCost": true,
+    "recordedAsUsed": true,
+    "creatureOnBoard": true,
+    "printedStats": true,
+    "invariantsHold": true
+   },
+   "pass": true
+  },
+  {
+   "card": "A",
+   "name": "Dusk Reclaimer",
+   "kind": "creature",
+   "checks": {
+    "refusedWhenShort": true,
+    "playsOnLegalTarget": true,
+    "leavesHand": true,
+    "chargesAtMostCost": true,
+    "recordedAsUsed": true,
+    "creatureOnBoard": true,
+    "printedStats": true,
+    "invariantsHold": true
+   },
+   "pass": true
+  },
+  {
+   "card": "B",
+   "name": "Oath Sentinel",
+   "kind": "creature",
+   "checks": {
+    "refusedWhenShort": true,
+    "playsOnLegalTarget": true,
+    "leavesHand": true,
+    "chargesAtMostCost": true,
+    "recordedAsUsed": true,
+    "creatureOnBoard": true,
+    "printedStats": true,
+    "invariantsHold": true
+   },
+   "pass": true
+  },
+  {
+   "card": "C",
+   "name": "Echo Retrieval",
+   "kind": "spell",
+   "checks": {
+    "refusedWhenShort": true,
+    "playsOnLegalTarget": true,
+    "leavesHand": true,
+    "chargesAtMostCost": true,
+    "recordedAsUsed": true,
+    "spellChangesState": true,
+    "invariantsHold": true
+   },
+   "pass": true
+  },
+  {
+   "card": "D",
+   "name": "Veil Snare",
+   "kind": "spell",
+   "checks": {
+    "refusedWhenShort": true,
+    "playsOnLegalTarget": true,
+    "leavesHand": true,
+    "chargesAtMostCost": true,
+    "recordedAsUsed": true,
+    "spellChangesState": true,
+    "invariantsHold": true
+   },
+   "pass": true
+  },
+  {
+   "card": "E",
+   "name": "Twin Convergence",
+   "kind": "spell",
+   "checks": {
+    "refusedWhenShort": true,
+    "playsOnLegalTarget": true,
+    "leavesHand": true,
+    "chargesAtMostCost": true,
+    "recordedAsUsed": true,
+    "spellChangesState": true,
+    "invariantsHold": true
+   },
+   "pass": true
+  },
+  {
+   "card": "F",
+   "name": "Fateful Exchange",
+   "kind": "spell",
+   "checks": {
+    "refusedWhenShort": true,
+    "playsOnLegalTarget": true,
+    "leavesHand": true,
+    "chargesAtMostCost": true,
+    "recordedAsUsed": true,
+    "spellChangesState": true,
+    "invariantsHold": true
+   },
+   "pass": true
+  },
+  {
+   "card": "G",
+   "name": "Null Chime",
+   "kind": "spell",
+   "checks": {
+    "refusedWhenShort": true,
+    "playsOnLegalTarget": true,
+    "leavesHand": true,
+    "chargesAtMostCost": true,
+    "recordedAsUsed": true,
+    "spellChangesState": true,
+    "invariantsHold": true
+   },
+   "pass": true
+  },
+  {
+   "card": "H",
+   "name": "Starfall Lattice",
+   "kind": "spell",
+   "checks": {
+    "refusedWhenShort": true,
+    "playsOnLegalTarget": true,
+    "leavesHand": true,
+    "chargesAtMostCost": true,
+    "recordedAsUsed": true,
+    "spellChangesState": true,
+    "invariantsHold": true
+   },
+   "pass": true
+  },
+  {
+   "card": "I",
+   "name": "Ashen Reprisal",
+   "kind": "spell",
+   "checks": {
+    "refusedWhenShort": true,
+    "playsOnLegalTarget": true,
+    "leavesHand": true,
+    "chargesAtMostCost": true,
+    "recordedAsUsed": true,
+    "spellChangesState": true,
+    "invariantsHold": true
+   },
+   "pass": true
+  },
+  {
+   "card": "J",
+   "name": "Undertow",
+   "kind": "spell",
+   "checks": {
+    "refusedWhenShort": true,
+    "playsOnLegalTarget": true,
+    "leavesHand": true,
+    "chargesAtMostCost": true,
+    "recordedAsUsed": true,
+    "spellChangesState": true,
+    "invariantsHold": true
+   },
+   "pass": true
+  },
+  {
+   "card": "K",
+   "name": "Dawn Edict",
+   "kind": "spell",
+   "checks": {
+    "refusedWhenShort": true,
+    "playsOnLegalTarget": true,
+    "leavesHand": true,
+    "chargesAtMostCost": true,
+    "recordedAsUsed": true,
+    "spellChangesState": true,
+    "invariantsHold": true
+   },
+   "pass": true
+  },
+  {
+   "card": "M",
+   "name": "Zephyr Cartographer",
+   "kind": "creature",
+   "checks": {
+    "refusedWhenShort": true,
+    "playsOnLegalTarget": true,
+    "leavesHand": true,
+    "chargesAtMostCost": true,
+    "recordedAsUsed": true,
+    "creatureOnBoard": true,
+    "printedStats": true,
+    "invariantsHold": true
+   },
+   "pass": true
+  },
+  {
+   "card": "N",
+   "name": "Verdant Bastion",
+   "kind": "creature",
+   "checks": {
+    "refusedWhenShort": true,
+    "playsOnLegalTarget": true,
+    "leavesHand": true,
+    "chargesAtMostCost": true,
+    "recordedAsUsed": true,
+    "creatureOnBoard": true,
+    "printedStats": true,
+    "invariantsHold": true
+   },
+   "pass": true
+  },
+  {
+   "card": "O",
+   "name": "Cragsunder Duelist",
+   "kind": "creature",
+   "checks": {
+    "refusedWhenShort": true,
+    "playsOnLegalTarget": true,
+    "leavesHand": true,
+    "chargesAtMostCost": true,
+    "recordedAsUsed": true,
+    "creatureOnBoard": true,
+    "printedStats": true,
+    "invariantsHold": true
+   },
+   "pass": true
+  },
+  {
+   "card": "P",
+   "name": "Umbral Siphon",
+   "kind": "creature",
+   "checks": {
+    "refusedWhenShort": true,
+    "playsOnLegalTarget": true,
+    "leavesHand": true,
+    "chargesAtMostCost": true,
+    "recordedAsUsed": true,
+    "creatureOnBoard": true,
+    "printedStats": true,
+    "invariantsHold": true
+   },
+   "pass": true
+  },
+  {
+   "card": "Q",
+   "name": "Tideglass Oracle",
+   "kind": "creature",
+   "checks": {
+    "refusedWhenShort": true,
+    "playsOnLegalTarget": true,
+    "leavesHand": true,
+    "chargesAtMostCost": true,
+    "recordedAsUsed": true,
+    "creatureOnBoard": true,
+    "printedStats": true,
+    "invariantsHold": true
+   },
+   "pass": true
+  },
+  {
+   "card": "R",
+   "name": "Ashen Harrier",
+   "kind": "creature",
+   "checks": {
+    "refusedWhenShort": true,
+    "playsOnLegalTarget": true,
+    "leavesHand": true,
+    "chargesAtMostCost": true,
+    "recordedAsUsed": true,
+    "creatureOnBoard": true,
+    "printedStats": true,
+    "invariantsHold": true
+   },
+   "pass": true
+  },
+  {
+   "card": "S",
+   "name": "Gravebloom Warden",
+   "kind": "creature",
+   "checks": {
+    "refusedWhenShort": true,
+    "playsOnLegalTarget": true,
+    "leavesHand": true,
+    "chargesAtMostCost": true,
+    "recordedAsUsed": true,
+    "creatureOnBoard": true,
+    "printedStats": true,
+    "invariantsHold": true
+   },
+   "pass": true
+  },
+  {
+   "card": "T",
+   "name": "Stormvault Artificer",
+   "kind": "creature",
+   "checks": {
+    "refusedWhenShort": true,
+    "playsOnLegalTarget": true,
+    "leavesHand": true,
+    "chargesAtMostCost": true,
+    "recordedAsUsed": true,
+    "creatureOnBoard": true,
+    "printedStats": true,
+    "invariantsHold": true
+   },
+   "pass": true
+  },
+  {
+   "card": "U",
+   "name": "Mirror Breach",
+   "kind": "spell",
+   "checks": {
+    "refusedWhenShort": true,
+    "playsOnLegalTarget": true,
+    "leavesHand": true,
+    "chargesAtMostCost": true,
+    "recordedAsUsed": true,
+    "spellChangesState": true,
+    "invariantsHold": true
+   },
+   "pass": true
+  },
+  {
+   "card": "V",
+   "name": "Gale Step",
+   "kind": "spell",
+   "checks": {
+    "refusedWhenShort": true,
+    "playsOnLegalTarget": true,
+    "leavesHand": true,
+    "chargesAtMostCost": true,
+    "recordedAsUsed": true,
+    "spellChangesState": true,
+    "invariantsHold": true
+   },
+   "pass": true
+  },
+  {
+   "card": "W",
+   "name": "Ember Covenant",
+   "kind": "spell",
+   "checks": {
+    "refusedWhenShort": true,
+    "playsOnLegalTarget": true,
+    "leavesHand": true,
+    "chargesAtMostCost": true,
+    "recordedAsUsed": true,
+    "spellChangesState": true,
+    "invariantsHold": true
+   },
+   "pass": true
+  },
+  {
+   "card": "X",
+   "name": "Crescent Refrain",
+   "kind": "spell",
+   "checks": {
+    "refusedWhenShort": true,
+    "playsOnLegalTarget": true,
+    "leavesHand": true,
+    "chargesAtMostCost": true,
+    "recordedAsUsed": true,
+    "spellChangesState": true,
+    "invariantsHold": true
+   },
+   "pass": true
+  },
+  {
+   "card": "Y",
+   "name": "Gloam Bellkeeper",
+   "kind": "creature",
+   "checks": {
+    "refusedWhenShort": true,
+    "playsOnLegalTarget": true,
+    "leavesHand": true,
+    "chargesAtMostCost": true,
+    "recordedAsUsed": true,
+    "creatureOnBoard": true,
+    "printedStats": true,
+    "invariantsHold": true
+   },
+   "pass": true
+  },
+  {
+   "card": "Z",
+   "name": "Cinderjaw Prowler",
+   "kind": "creature",
+   "checks": {
+    "refusedWhenShort": true,
+    "playsOnLegalTarget": true,
+    "leavesHand": true,
+    "chargesAtMostCost": true,
+    "recordedAsUsed": true,
+    "creatureOnBoard": true,
+    "printedStats": true,
+    "invariantsHold": true
+   },
+   "pass": true
+  },
+  {
+   "card": "aa",
+   "name": "Oathmoss Devourer",
+   "kind": "creature",
+   "checks": {
+    "refusedWhenShort": true,
+    "playsOnLegalTarget": true,
+    "leavesHand": true,
+    "chargesAtMostCost": true,
+    "recordedAsUsed": true,
+    "creatureOnBoard": true,
+    "printedStats": true,
+    "invariantsHold": true
+   },
+   "pass": true
+  },
+  {
+   "card": "ab",
+   "name": "Tidebreak Herald",
+   "kind": "creature",
+   "checks": {
+    "refusedWhenShort": true,
+    "playsOnLegalTarget": true,
+    "leavesHand": true,
+    "chargesAtMostCost": true,
+    "recordedAsUsed": true,
+    "creatureOnBoard": true,
+    "printedStats": true,
+    "invariantsHold": true
+   },
+   "pass": true
+  },
+  {
+   "card": "ac",
+   "name": "Gravemire Ring",
+   "kind": "spell",
+   "checks": {
+    "refusedWhenShort": true,
+    "playsOnLegalTarget": true,
+    "leavesHand": true,
+    "chargesAtMostCost": true,
+    "recordedAsUsed": true,
+    "spellChangesState": true,
+    "invariantsHold": true
+   },
+   "pass": true
+  },
+  {
+   "card": "ad",
+   "name": "Prism Relay",
+   "kind": "spell",
+   "checks": {
+    "refusedWhenShort": true,
+    "playsOnLegalTarget": true,
+    "leavesHand": true,
+    "chargesAtMostCost": true,
+    "recordedAsUsed": true,
+    "spellChangesState": true,
+    "invariantsHold": true
+   },
+   "pass": true
+  },
+  {
+   "card": "ae",
+   "name": "Cinder Bloom",
+   "kind": "spell",
+   "checks": {
+    "refusedWhenShort": true,
+    "playsOnLegalTarget": true,
+    "leavesHand": true,
+    "chargesAtMostCost": true,
+    "recordedAsUsed": true,
+    "spellChangesState": true,
+    "invariantsHold": true
+   },
+   "pass": true
+  },
+  {
+   "card": "af",
+   "name": "Tidal Reprieve",
+   "kind": "spell",
+   "checks": {
+    "refusedWhenShort": true,
+    "playsOnLegalTarget": true,
+    "leavesHand": true,
+    "chargesAtMostCost": true,
+    "recordedAsUsed": true,
+    "spellChangesState": true,
+    "invariantsHold": true
+   },
+   "pass": true
+  },
+  {
+   "card": "ag",
+   "name": "Aether Lanternist",
+   "kind": "creature",
+   "checks": {
+    "refusedWhenShort": true,
+    "playsOnLegalTarget": true,
+    "leavesHand": true,
+    "chargesAtMostCost": true,
+    "recordedAsUsed": true,
+    "creatureOnBoard": true,
+    "printedStats": true,
+    "invariantsHold": true
+   },
+   "pass": true
+  },
+  {
+   "card": "ah",
+   "name": "Vesper Kestrel",
+   "kind": "creature",
+   "checks": {
+    "refusedWhenShort": true,
+    "playsOnLegalTarget": true,
+    "leavesHand": true,
+    "chargesAtMostCost": true,
+    "recordedAsUsed": true,
+    "creatureOnBoard": true,
+    "printedStats": true,
+    "invariantsHold": true
+   },
+   "pass": true
+  },
+  {
+   "card": "ai",
+   "name": "Hollowroot Collector",
+   "kind": "creature",
+   "checks": {
+    "refusedWhenShort": true,
+    "playsOnLegalTarget": true,
+    "leavesHand": true,
+    "chargesAtMostCost": true,
+    "recordedAsUsed": true,
+    "creatureOnBoard": true,
+    "printedStats": true,
+    "invariantsHold": true
+   },
+   "pass": true
+  },
+  {
+   "card": "aj",
+   "name": "Rimeshard Sentinel",
+   "kind": "creature",
+   "checks": {
+    "refusedWhenShort": true,
+    "playsOnLegalTarget": true,
+    "leavesHand": true,
+    "chargesAtMostCost": true,
+    "recordedAsUsed": true,
+    "creatureOnBoard": true,
+    "printedStats": true,
+    "invariantsHold": true
+   },
+   "pass": true
+  }
+ ]
+}

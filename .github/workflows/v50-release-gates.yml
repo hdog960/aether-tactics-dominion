@@ -24,6 +24,10 @@ jobs:
       - run: node tools/v50_release_guard.mjs
       - run: node tools/v50_save_transfer_qa.mjs
       - run: node tools/v50_chronicle_qa.mjs
+      - run: node tools/v50_ads_qa.mjs
+      - run: node tools/v50_card_rules_qa.mjs
+      - name: Private duel fault injection (100+ scenarios)
+        run: node tools/v50_duel_fault_qa.mjs 130
       - name: Production and QA mirrors are byte-identical
         run: |
           cmp v45-engine.js v45-qa-engine.js

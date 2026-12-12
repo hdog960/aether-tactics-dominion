@@ -248,11 +248,14 @@ function renderTransfer(){
  const rec=SV().recoveries();
  box.innerHTML=`<h3 class="v50-group">Save transfer</h3><p class="v50-small">Copy a transfer code to move your progress to another device (for example from the web version to the iPhone app). Purchases are not part of the code; they restore from your Apple Account.</p>
   <div class="v50-actions"><button type="button" class="v50-secondary" id="v50-export">Create transfer code</button><button type="button" class="v50-secondary" id="v50-import">Enter a code</button></div>
+  <div class="v50-actions"><button type="button" class="v50-secondary" id="v50-diag">Copy diagnostics</button></div>
   <textarea id="v50-code" class="v50-code hidden" rows="4" spellcheck="false" aria-label="Transfer code"></textarea><div id="v50-transfer-msg" class="v50-small" role="status"></div>
   ${rec.length?`<details class="v50-small"><summary>Recovery copies (${rec.length})</summary><ul>${rec.map((r,i)=>`<li>${esc(new Date(r.at).toLocaleString())} · ${esc(r.reason==='unreadable'?'unreadable save kept for support':'before '+r.reason.replace('before-',''))}${r.reason!=='unreadable'?` <button type="button" class="v50-link" data-restore="${i}">Restore</button>`:''}</li>`).join('')}</ul></details>`:''}`;
  const code=box.querySelector('#v50-code'),msg=box.querySelector('#v50-transfer-msg');
  box.querySelector('#v50-export').onclick=async()=>{code.classList.remove('hidden');code.readOnly=true;code.value=SV().exportCode({level:(window.AetherGame.profile()||{}).level});code.select();
   try{await navigator.clipboard.writeText(code.value);msg.textContent='Code copied. Paste it into Dominion on your other device.'}catch(e){msg.textContent='Select the code and copy it.'}};
+ box.querySelector('#v50-diag').onclick=async()=>{const t=window.DominionDiag?window.DominionDiag.report():'Diagnostics unavailable';code.classList.remove('hidden');code.readOnly=true;code.value=t;code.select();
+  try{await navigator.clipboard.writeText(t);msg.textContent='Diagnostics copied. They contain no personal data or saves.'}catch(e){msg.textContent='Select the text and copy it.'}};
  box.querySelector('#v50-import').onclick=()=>{
   if(code.classList.contains('hidden')||code.readOnly){code.classList.remove('hidden');code.readOnly=false;code.value='';code.focus();msg.textContent='Paste a code, then press “Enter a code” again.';return}
   const p=SV().parseCode(code.value);if(!p.ok){msg.textContent=p.error;return}

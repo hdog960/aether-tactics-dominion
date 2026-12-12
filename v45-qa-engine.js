@@ -520,6 +520,8 @@ let S=null,localSeat=0,mode='ai',net=null,room='',chosenUnit=null,chosenCard=-1,
 let networkEpoch=0,duelStarted=false,duelOrderPending=false;
 let duelPendingOrder=null,duelAckTimer=null,duelAckRetries=0,lastDuelAckSeq=0;
 let duelHandshakeTimer=null,duelHandshakeTries=0;
+let duelSyncTimer=null; // v5.0: guest-side idle resync (lost host snapshot recovery)
+function clearDuelSync(){if(duelSyncTimer!==null){clearInterval(duelSyncTimer);duelSyncTimer=null}}
 function clearDuelHandshake(){
  if(duelHandshakeTimer!==null){clearTimeout(duelHandshakeTimer);duelHandshakeTimer=null}
  duelHandshakeTries=0;
@@ -2486,7 +2488,7 @@ function startAI(){
  message('<b>Single Player</b> · Rune Valley','Tap a card to summon, or tap an ally to command it.');render();
 }
 function disconnect(){
- networkEpoch++;clearDuelAck();clearDuelHandshake();duelStarted=false;lastDuelAckSeq=0;
+ networkEpoch++;clearDuelAck();clearDuelHandshake();clearDuelSync();duelStarted=false;lastDuelAckSeq=0;
  if(net){try{net.leave()}catch(e){}net=null}
  room='';connected=false;
 }
@@ -2503,6 +2505,15 @@ function join(code,host){
  const ticket=networkEpoch;
  room=code;localSeat=host?0:1;clearSelection();seed('online');revision=0;clearDuelAck();clearDuelHandshake();lastDuelAckSeq=0;
  $('roomid').value=code;$('roomstatus').textContent='Connecting to public signaling relays…';$('invite').classList.toggle('hidden',!host);
+ // v5.0: if a host snapshot is lost (e.g. sent during a brief link drop), the guest would
+ // keep showing the host's turn while the host waits for the guest. While the guest is
+ // only waiting (host's turn, no order pending) it asks for the board every 12 seconds.
+ // It never runs while the guest is choosing an action, so selections are not cleared.
+ clearDuelSync();
+ if(!host)duelSyncTimer=setInterval(()=>{
+  if(ticket!==networkEpoch){clearDuelSync();return}
+  if(mode==='online'&&connected&&duelStarted&&S?.phase==='playing'&&S.turn===0&&!duelOrderPending)net?.requestState?.();
+ },12000);
  try{net=window.AetherNet.connect(code,host,{
   join:peer=>{
    if(ticket!==networkEpoch)return;

@@ -2,7 +2,7 @@
    Transport messages never grant progression, rewards or client authority. */
 (async()=>{
  'use strict';
- const status=msg=>{const el=document.getElementById('roomstatus');if(el)el.textContent=msg};
+ const status=msg=>{const el=document.getElementById('roomstatus');if(el)el.textContent=msg;try{window.DominionDiag&&window.DominionDiag.record('duel','status',msg)}catch(e){}};
  let joinRoom;
  try{
   const lib=await import('./vendor/trystero-0.26.0.min.mjs'); // v5.0: bundled locally (D-001), MIT licence in vendor/
