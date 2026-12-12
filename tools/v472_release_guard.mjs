@@ -9,12 +9,15 @@ const eng=read('v45-engine.js'),qa=read('v45-qa-engine.js'),
 const checks=[],check=(name,pass)=>checks.push({name,pass:!!pass});
 check('Production and isolated match engines remain identical',eng===qa);
 check('Original painted renderer stays identical',read('v45-scene.js')===read('v45-qa-scene.js'));
+// v5.0: the release candidate keeps the v4.7.2 handshake engine code; only pins and cache advance.
+const v500=[html,alt].every(h=>h.includes('v45-engine.js?v=500'));
+const engPin=v500?'v45-engine.js?v=500':'v45-engine.js?v=472',netPin=v500?'v30-net.js?v=500':'v30-net.js?v=471';
 check('Both public entrypoints use new v4.7.2 handshake engine',
- [html,alt].every(h=>h.includes('v45-engine.js?v=472')&&
- h.includes('v30-net.js?v=471')&&h.includes('id="duel-refresh-link"')));
+ [html,alt].every(h=>h.includes(engPin)&&
+ h.includes(netPin)&&h.includes('id="duel-refresh-link"')));
 check('PWA cache is new and includes the actual v4.7.2 engine',
- sw.includes('aether-dominion-v472-peer-handshake')&&
- sw.includes('v45-engine.js?v=472')&&sw.includes('v30-net.js?v=471'));
+ sw.includes(v500?'aether-dominion-v500-rc':'aether-dominion-v472-peer-handshake')&&
+ sw.includes(engPin)&&sw.includes(netPin));
 check('Bounded guest retry is independent of cards and progression',
  eng.includes('function repeatDuelLoadout(ticket)')&&
  eng.includes('if(duelHandshakeTries>=5)')&&

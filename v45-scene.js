@@ -860,13 +860,15 @@ function drawCell(x,y,t,staticOnly=false){
  // Every tile clips a UNIQUE region of a single coherent 896x1024 ground painting.
  // Large moss patches, cracks and paving stones continue across tile boundaries.
  // Texture coordinates are world coordinates, never modulo-based repeated stamps.
- if(groundTexture.complete&&groundTexture.naturalWidth){
+ // v5.0: a battlefield theme may re-material the base stone only; terrain markers below are unchanged.
+ const ground=window.DominionCosmetics?.groundImage?.()||groundTexture;
+ if(ground.complete&&ground.naturalWidth){
   const xx=Math.min(...points.map(p=>p[0])), yy=Math.min(...points.map(p=>p[1]));
   const ww=Math.max(...points.map(p=>p[0]))-xx, hh=Math.max(...points.map(p=>p[1]))-yy;
   c.save();
   c.beginPath();c.moveTo(...points[0]);for(let i=1;i<4;i++)c.lineTo(...points[i]);
   c.closePath();c.clip();
-  c.drawImage(groundTexture,x*128,y*128,128,128,xx-1,yy-1,ww+2,hh+2);
+  c.drawImage(ground,x*128,y*128,128,128,xx-1,yy-1,ww+2,hh+2);
   // Subtle faction ambience without replacing actual natural material.
   c.fillStyle=danger?'#83455b12':y>=5?'#54aa8110':'#b9b6a708';
   c.fillRect(xx-1,yy-1,ww+2,hh+2);

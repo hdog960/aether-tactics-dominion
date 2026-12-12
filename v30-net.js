@@ -5,7 +5,7 @@
  const status=msg=>{const el=document.getElementById('roomstatus');if(el)el.textContent=msg};
  let joinRoom;
  try{
-  const lib=await import('https://esm.run/trystero@0.26.0');
+  const lib=await import('./vendor/trystero-0.26.0.min.mjs'); // v5.0: bundled locally (D-001), MIT licence in vendor/
   joinRoom=lib.joinRoom;
   if(typeof joinRoom!=='function')throw Error('Multiplayer import missing');
  }catch(e){

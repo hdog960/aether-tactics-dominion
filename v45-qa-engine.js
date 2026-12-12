@@ -2747,7 +2747,7 @@ window.addEventListener('aether-card-art-ready',()=>{
  if(!$('deck-builder').classList.contains('hidden'))deckStatus();
  render();
 });
-window.AetherGame={v50Grant,v50Granted,get:()=>S,startAI,startQuickMatch,startOnline,startMission,startGauntlet,continueGauntlet,gauntletStatus,masteryStatus,masteryContractsStatus,campaign:campaignStatus,missions:CONQUEST,apply,publish,profile:profileSummary,upgradeCard,cardLevel,
+window.AetherGame={v50Grant,v50Granted,cardName:k=>D[k]?.name||null,get:()=>S,startAI,startQuickMatch,startOnline,startMission,startGauntlet,continueGauntlet,gauntletStatus,masteryStatus,masteryContractsStatus,campaign:campaignStatus,missions:CONQUEST,apply,publish,profile:profileSummary,upgradeCard,cardLevel,
  campaignCounsel,
  loadouts:()=>({active:deckSlots.active,selected:selectedSlot,
   slots:deckSlots.slots.map(slot=>slot?

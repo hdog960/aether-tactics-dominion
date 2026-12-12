@@ -23,7 +23,7 @@ let entitled=new Set(),catalogue={},busy=null,lastError=null,ready=false;
 
 // ---------------------------------------------------------------- mock (QA only)
 const mock={owned:new Set(),next:[],pending:new Map(),
- async getProducts(ids){return{products:ids.filter(id=>products[id]).map(id=>({id,displayName:products[id].name,description:'',displayPrice:'$'+products[id].price.toFixed(2),price:products[id].price,currencyCode:'USD',type:'nonConsumable'}))}},
+ async getProducts({ids}){return{products:ids.filter(id=>products[id]).map(id=>({id,displayName:products[id].name,description:'',displayPrice:'$'+products[id].price.toFixed(2),price:products[id].price,currencyCode:'USD',type:'nonConsumable'}))}},
  async purchase({id}){
   const r=mock.next.shift()||'purchased';
   if(r==='purchased'){mock.owned.add(id);return{status:'purchased',id,transactionId:'mock-'+Date.now()}}

@@ -41,7 +41,10 @@ async function syncTime(){
  try{
   const ctrl=typeof AbortController!=='undefined'?new AbortController():null;
   const t=setTimeout(()=>ctrl&&ctrl.abort(),4000);
-  const origin=window.DOMINION_TIME_URL||'https://hdog960.github.io/aether-tactics-dominion/manifest.webmanifest';
+  // Web: the page's own server answers with its Date header. Native app: the bundle has no
+  // server, so the public site (GitHub Pages, free) is asked instead.
+  const native=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
+  const origin=window.DOMINION_TIME_URL||(native||!/^https?:$/.test(location.protocol)?'https://hdog960.github.io/aether-tactics-dominion/manifest.webmanifest':new URL('manifest.webmanifest',location.href).href);
   const t0=Date.now();const r=await fetch(origin+'?t='+t0,{method:'HEAD',cache:'no-store',signal:ctrl&&ctrl.signal});clearTimeout(t);
   const d=Date.parse(r.headers.get('date')||'');
   if(Number.isFinite(d)){const rtt=Date.now()-t0;serverOffset=d+rtt/2-Date.now();
@@ -164,6 +167,7 @@ function track(theme){
  for(const k of['claimedFree','claimedPremium','cycleXp'])if(!t[k]||typeof t[k]!=='object')t[k]={};
  return t;
 }
+function phrase(text,n){return text.replace('{n} times',n===1?'once':n===2?'twice':n+' times').replace('{n}',n).replace(/\(s\)/g,n===1?'':'s')}
 const tierFor=xp=>Math.min(TIERS,Math.floor(Math.max(0,xp)/TIER_XP));
 
 // ---------------------------------------------------------------- active cycle and rollover
@@ -208,7 +212,7 @@ function ensureDay(ms){
  const k=dayKey(ms);if(state.days[k])return;
  const recent=new Set();for(const d of Object.values(state.days))for(const c of d.list||[])recent.add(c.id);
  const lv=difficulty();
- const list=pick(DAILY,3,dayNumber(ms)*2654435761,recent,available).map(t=>({id:t[0],text:t[1].replace('{n}',t[3][lv]),metric:t[2],need:t[3][lv],xp:t[4]+lv*20,have:0,done:false}));
+ const list=pick(DAILY,3,dayNumber(ms)*2654435761,recent,available).map(t=>({id:t[0],text:phrase(t[1],t[3][lv]),metric:t[2],need:t[3][lv],xp:t[4]+lv*20,have:0,done:false}));
  state.days[k]={list,matchXp:0};
  const keys=Object.keys(state.days).sort();while(keys.length>8)delete state.days[keys.shift()];
  save();
@@ -217,7 +221,7 @@ function ensureWeek(ms){
  const k=weekKey(ms);if(state.weeks[k])return;
  const recent=new Set();for(const w of Object.values(state.weeks))for(const c of w.list||[])recent.add(c.id);
  const lv=difficulty();
- const list=pick(WEEKLY,3,(+k.slice(1))*40503,recent,available).map(t=>({id:t[0],text:t[1].replace('{n}',t[3][lv]),metric:t[2],need:t[3][lv],xp:t[4]+lv*60,have:0,done:false,seen:{}}));
+ const list=pick(WEEKLY,3,(+k.slice(1))*40503,recent,available).map(t=>({id:t[0],text:phrase(t[1],t[3][lv]),metric:t[2],need:t[3][lv],xp:t[4]+lv*60,have:0,done:false,seen:{}}));
  state.weeks[k]={list};
  const keys=Object.keys(state.weeks).sort();while(keys.length>4)delete state.weeks[keys.shift()];
  save();

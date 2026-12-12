@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import {chromium} from 'playwright';
 const assert=(ok,msg)=>{if(!ok)throw Error(msg)};
 const raw=fs.readFileSync('v30-net.js','utf8');
-const transport=raw.replace("await import('https://esm.run/trystero@0.26.0')","window.__rtcTrystero");
+const transport=raw.replace("await import('https://esm.run/trystero@0.26.0')","window.__rtcTrystero").replace("await import('./vendor/trystero-0.26.0.min.mjs')","window.__rtcTrystero");
 assert(transport!==raw,'Pinned module import must be intercepted for deterministic RTC test');
 const adapter=`(()=>{
  const rooms=new Map();
@@ -84,7 +84,7 @@ async function peer(width,role){
  page.on('pageerror',e=>errors.push(role+': '+e.message));
  await page.addInitScript({content:adapter});
  await page.addInitScript(role=>{window.__rtcRemote=role==='host'?'guest':'host'},role);
- await page.route(/v30-net\.js\?v=471/,route=>route.fulfill({
+ await page.route(/v30-net\.js\?v=(471|500)/,route=>route.fulfill({
   status:200,contentType:'text/javascript',body:transport
  }));
  await page.goto('http://127.0.0.1:8000/index.html',{waitUntil:'load',timeout:45000});

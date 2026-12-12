@@ -152,48 +152,56 @@
   },
   "bf.ashen": {
    "bytes": 197814,
+   "ground": "art/cosmetics/battlefields/bf.ashen-ground.jpg",
    "path": "art/cosmetics/battlefields/bf.ashen.jpg",
    "sha": "5c86f0d75a138acb",
    "thumb": "art/cosmetics/battlefields/bf.ashen-thumb.jpg"
   },
   "bf.astral": {
    "bytes": 162426,
+   "ground": "art/cosmetics/battlefields/bf.astral-ground.jpg",
    "path": "art/cosmetics/battlefields/bf.astral.jpg",
    "sha": "221343fe6cf2ffe6",
    "thumb": "art/cosmetics/battlefields/bf.astral-thumb.jpg"
   },
   "bf.celestial": {
    "bytes": 197119,
+   "ground": "art/cosmetics/battlefields/bf.celestial-ground.jpg",
    "path": "art/cosmetics/battlefields/bf.celestial.jpg",
    "sha": "2908221ec449636b",
    "thumb": "art/cosmetics/battlefields/bf.celestial-thumb.jpg"
   },
   "bf.emerald": {
    "bytes": 197046,
+   "ground": "art/cosmetics/battlefields/bf.emerald-ground.jpg",
    "path": "art/cosmetics/battlefields/bf.emerald.jpg",
    "sha": "88113dcf3d8b5bba",
    "thumb": "art/cosmetics/battlefields/bf.emerald-thumb.jpg"
   },
   "bf.frozen": {
    "bytes": 205620,
+   "ground": "art/cosmetics/battlefields/bf.frozen-ground.jpg",
    "path": "art/cosmetics/battlefields/bf.frozen.jpg",
    "sha": "0fbf461b8f79e8b5",
    "thumb": "art/cosmetics/battlefields/bf.frozen-thumb.jpg"
   },
   "bf.hollow": {
    "bytes": 181859,
+   "ground": "art/cosmetics/battlefields/bf.hollow-ground.jpg",
    "path": "art/cosmetics/battlefields/bf.hollow.jpg",
    "sha": "ae5dbd9242195e8e",
    "thumb": "art/cosmetics/battlefields/bf.hollow-thumb.jpg"
   },
   "bf.royal": {
    "bytes": 205942,
+   "ground": "art/cosmetics/battlefields/bf.royal-ground.jpg",
    "path": "art/cosmetics/battlefields/bf.royal.jpg",
    "sha": "3c855bf8e1330d72",
    "thumb": "art/cosmetics/battlefields/bf.royal-thumb.jpg"
   },
   "bf.sunken": {
    "bytes": 243986,
+   "ground": "art/cosmetics/battlefields/bf.sunken-ground.jpg",
    "path": "art/cosmetics/battlefields/bf.sunken.jpg",
    "sha": "74aa3e1af4883e77",
    "thumb": "art/cosmetics/battlefields/bf.sunken-thumb.jpg"

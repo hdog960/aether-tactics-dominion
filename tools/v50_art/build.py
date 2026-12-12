@@ -37,6 +37,8 @@ def render(it):
         img = regrade.themed_source('rift-valley-background.jpg', a['theme'])
         save(img, full, 86)
         thumb = cv2.resize(to_u8(img[40:452]), (240, 160), interpolation=cv2.INTER_AREA)
+        gp = full.replace('.jpg', '-ground.jpg'); save(regrade.themed_ground(regrade.source('terrain-natural.jpg'), a['theme'], s), gp, 88)
+        extra['ground'] = p.replace('.jpg', '-ground.jpg')
         tp = full.replace('.jpg', '-thumb.jpg'); save(thumb, tp, 88); extra['thumb'] = p.replace('.jpg', '-thumb.jpg')
     elif c == 'portrait':
         save(compose.portrait(a['card'], a['theme'], s), full, 90)
@@ -71,7 +73,7 @@ def main(cats):
     old = json.load(open(manifest_path)) if os.path.exists(manifest_path) else {'assets': {}}
     assets = old.get('assets', {})
     for i, p, h, n, extra in results: assets[i] = {'path': p, 'sha': h, 'bytes': n, **extra}
-    built = {i: (v['path'], v['sha'], v['bytes'], {k: v[k] for k in ('thumb', 'sprite') if k in v}) for i, v in assets.items()}
+    built = {i: (v['path'], v['sha'], v['bytes'], {k: v[k] for k in ('thumb', 'sprite', 'ground') if k in v}) for i, v in assets.items()}
     manifest = {'version': '5.0', 'generator': 'tools/v50_art/build.py', 'counts': dict(C.counts()), 'assets': assets,
                 'note': 'Procedurally painted scenes, ornament and effects; figures are cut from the game\'s own character paintings (art/sources) and shipped sprites.'}
     os.makedirs(os.path.dirname(manifest_path), exist_ok=True); json.dump(manifest, open(manifest_path, 'w'), indent=1, sort_keys=True)

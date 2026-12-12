@@ -1,0 +1,140 @@
+/* Dominion v5.0 — Marketplace, Chronicle, identity and transfer screens.
+   Matches the existing profile sheet: teal-navy gradient, sage borders, gold Georgia headings. */
+#game .v50-sheet{position:absolute;inset:0;z-index:140;display:flex;align-items:flex-end;justify-content:center;background:#030e1ad9;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+#game .v50-sheet.hidden{display:none!important}
+#game #v50-detail,#game #v50-confirm{z-index:150;align-items:center;padding:16px}
+#game .v50-panel{display:flex;flex-direction:column;width:min(100%,570px);height:min(90dvh,820px);border:1px solid #71908e;border-bottom:0;border-radius:19px 19px 0 0;overflow:hidden;background:linear-gradient(160deg,#1f4350,#0d2739 45%,#0a1f31);box-shadow:0 -13px 55px #000b;color:#dfeae1}
+#game #v50-detail .v50-panel,#game #v50-confirm .v50-panel{height:auto;max-height:86dvh;border-radius:17px;border-bottom:1px solid #71908e}
+#game .v50-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 10px;border-bottom:1px solid #2f5560}
+#game .v50-head h2{margin:0;font:900 19px Georgia,serif;letter-spacing:.04em;color:#ffdc9e}
+#game .v50-close{min-width:44px;min-height:44px;border-radius:50%;border:1px solid #5d7f7c;background:#123241;color:#e4d4a9;font-size:17px}
+#game .v50-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:12px 14px calc(18px + env(safe-area-inset-bottom))}
+#game .v50-tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none;position:sticky;top:-12px;background:linear-gradient(#173845 80%,#17384500);z-index:2;margin:-12px -14px 6px;padding:10px 14px}
+#game .v50-tabs::-webkit-scrollbar{display:none}
+#game .v50-tabs button{flex:none;min-height:38px;padding:0 13px;border-radius:19px;border:1px solid #4f7472;background:#102c3a;color:#c9dcd6;font:800 11px system-ui;letter-spacing:.03em}
+#game .v50-tabs button.on{background:linear-gradient(#f5deb0,#d9a85b);color:#2a1a08;border-color:#f2d39a}
+#game .v50-note{margin:4px 0 10px;padding:9px 11px;border-radius:10px;background:#0b2230;border:1px solid #2f5560;color:#a9d3cc;font:12px/1.45 system-ui}
+#game .v50-warn{color:#ffd59a;font:11px/1.4 system-ui;margin:6px 0}
+#game .v50-small{color:#b4d3ce;font:11.5px/1.5 system-ui}
+#game .v50-group{margin:16px 2px 8px;font:900 13px Georgia,serif;letter-spacing:.08em;color:#ffdc9e;text-transform:uppercase}
+#game .v50-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:9px}
+#game .v50-tile{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:5px;padding:7px;min-height:44px;border-radius:12px;border:1px solid #3e6464;background:#0f2a37;color:#e4d4a9;text-align:center}
+#game .v50-tile:active{transform:scale(.97)}
+#game .v50-thumb{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:8px;overflow:hidden;background:#081a24}
+#game .v50-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+#game .v50-t-cardback img,#game .v50-t-frame img,#game .v50-t-emblem img,#game .v50-t-portrait img{object-fit:contain}
+#game .v50-t-cardback{aspect-ratio:5/7}
+#game .v50-t-cardart{aspect-ratio:4/3}
+#game .v50-title-thumb{font:italic 700 12px Georgia,serif;color:#ffdc9e;padding:6px}
+#game .v50-name{font:800 10.5px/1.25 system-ui;color:#f1e3bd;min-height:26px}
+#game .v50-badge{align-self:center;padding:3px 8px;border-radius:9px;font:850 9.5px system-ui;letter-spacing:.03em;background:#163b47;color:#bfe0d8}
+#game .v50-equipped{background:#e9c46f;color:#2a1a08}
+#game .v50-owned{background:#2f6a52;color:#e6fff1}
+#game .v50-free{background:#1f4a5a;color:#bff0e0}
+#game .v50-pass{background:#3a2a5e;color:#e6d8ff}
+#game .v50-founder{background:#5a3a10;color:#ffe6b0}
+#game .v50-price{background:#122f3c;color:#ffdc9e}
+#game .v50-new{position:absolute;top:4px;right:4px;padding:2px 5px;border-radius:6px;background:#e94d6a;color:#fff;font:900 8px system-ui}
+#game .v50-feature{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:start;margin-bottom:12px;padding:12px;border-radius:14px;border:1px solid #6a8a6e;background:linear-gradient(150deg,#1c3f48,#0c2532)}
+#game .v50-feature h3{margin:0 0 4px;font:900 16px Georgia,serif;color:#ffdc9e}
+#game .v50-feature p{margin:0 0 6px;font:12px/1.45 system-ui;color:#c7dcd6}
+#game .v50-feature ul{margin:4px 0 8px;padding-left:16px;font:12px/1.5 system-ui}
+#game .v50-feature li small{color:#9fc4bd}
+#game .v50-feature-art img{width:96px;border-radius:8px}
+#game .v50-founder{border-color:#e2b65c;background:linear-gradient(150deg,#4a3410,#1c1a2a)}
+#game .v50-season-feature img{width:96px;height:96px;object-fit:cover;border-radius:8px}
+#game .v50-bundle-row{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+#game .v50-bundle-row .v50-thumb{aspect-ratio:1}
+#game .v50-buy{min-height:46px;padding:0 18px;border-radius:12px;border:1px solid #f2d39a;background:linear-gradient(#f5deb0,#d9a85b);color:#2a1a08;font:900 13px system-ui;letter-spacing:.04em}
+#game .v50-buy:disabled{opacity:.55;filter:grayscale(.4)}
+#game .v50-secondary{min-height:42px;padding:0 14px;border-radius:11px;border:1px solid #62817e;background:#1a3a4b;color:#e4d4a9;font:800 12px system-ui}
+#game .v50-link{background:none;border:0;color:#ffdc9e;text-decoration:underline;font:inherit;min-height:32px}
+#game .v50-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:10px}
+#game .v50-actions>*{flex:1}
+#game .v50-restore{margin:20px 0 8px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+#game .v50-restore small{color:#9fc4bd;font:11px/1.4 system-ui}
+#game .v50-detail{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+#game .v50-kind{font:900 11px system-ui;letter-spacing:.06em;color:#9fd8c8;margin:6px 0 0}
+#game .v50-source,#game .v50-how{font:12px/1.4 system-ui;color:#c7dcd6;margin:2px 0}
+#game .v50-card-preview{position:relative;width:min(78vw,300px);border-radius:12px;overflow:hidden;border:2px solid #d9b26a;box-shadow:0 6px 22px #000a}
+#game .v50-card-preview img{display:block;width:100%}
+#game .v50-card-preview span{position:absolute;left:0;right:0;bottom:0;padding:6px;background:linear-gradient(#0000,#000c);font:800 14px Georgia,serif;color:#ffe8b8}
+#game .v50-back-preview img{width:min(52vw,210px);filter:drop-shadow(0 8px 18px #000a)}
+#game .v50-bf-preview img{width:min(80vw,320px);aspect-ratio:3/4;object-fit:cover;object-position:top;border-radius:12px;border:1px solid #71908e}
+#game .v50-fx-preview img,#game .v50-misc-preview img{width:min(60vw,220px);border-radius:12px}
+#game .v50-t-banner img{aspect-ratio:3/1;object-fit:cover}
+#game .v50-title-preview{font:italic 900 22px Georgia,serif;color:#ffdc9e;padding:24px 8px}
+#game .v50-id-preview{position:relative;width:min(56vw,220px);aspect-ratio:1}
+#game .v50-id-preview img{position:absolute;inset:0;width:100%;height:100%}
+#game .v50-id-preview .p{inset:15%;width:70%;height:70%;border-radius:50%}
+#game .v50-id-preview.small{width:86px;flex:none}
+#game .v50-confirm{text-align:center}
+#game .v50-confirm h3{margin:4px 0;font:900 17px Georgia,serif;color:#ffdc9e}
+#game .v50-confirm .v50-price{display:block;font:900 22px system-ui;color:#fff1cf;margin:4px 0 8px}
+#game .v50-confirm p{font:12.5px/1.5 system-ui;color:#c7dcd6}
+#game .v50-toast{position:absolute;left:50%;bottom:calc(88px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;z-index:200;max-width:min(92%,420px);padding:11px 16px;border-radius:12px;background:#0b2230f2;border:1px solid #e2c27a;color:#fff1cf;font:700 12.5px/1.4 system-ui;pointer-events:none;transition:.25s}
+#game .v50-toast.show{opacity:1;transform:translate(-50%,0)}
+/* Chronicle */
+#game .v50-season-banner{position:relative;margin:-12px -14px 12px;padding:22px 16px 16px;min-height:118px;background-size:cover;background-position:center;border-bottom:1px solid #4f7472}
+#game .v50-season-banner::before{content:'';position:absolute;inset:0;background:linear-gradient(#0000 10%,#06121bcc)}
+#game .v50-season-banner>*{position:relative}
+#game .v50-kicker{display:block;font:900 10px system-ui;letter-spacing:.14em;color:#a6e4cb}
+#game .v50-season-banner h3{margin:4px 0;font:900 22px Georgia,serif;color:#ffe7b0;text-shadow:0 2px 6px #000}
+#game .v50-season-banner p{margin:0;font:12px system-ui;color:#e2ece6}
+#game .v50-progress{display:grid;gap:6px;margin-bottom:10px;font:13px system-ui}
+#game .v50-progress b{font:900 18px Georgia,serif;color:#ffdc9e}
+#game .v50-bar{height:10px;border-radius:5px;background:#0a1d27;border:1px solid #2f5560;overflow:hidden}
+#game .v50-bar i{display:block;height:100%;background:linear-gradient(90deg,#7fe0c4,#f2d08a)}
+#game .v50-progress small{color:#9fc4bd;font:11px system-ui}
+#game .v50-claimall{width:100%;margin:2px 0 10px}
+#game .v50-track-labels{display:flex;justify-content:space-between;font:900 10px system-ui;letter-spacing:.1em;color:#9fd8c8;padding:0 4px}
+#game .v50-track{display:flex;gap:7px;overflow-x:auto;padding:6px 2px 10px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+#game .v50-tier{flex:none;width:86px;display:grid;gap:6px;scroll-snap-align:start;opacity:.62}
+#game .v50-tier.reached{opacity:1}
+#game .v50-tn{text-align:center;font:900 12px Georgia,serif;color:#ffdc9e}
+#game .v50-rw{display:flex;flex-direction:column;align-items:center;gap:4px;min-height:104px;padding:6px 4px;border-radius:10px;border:1px solid #3e6464;background:#0f2a37;color:#e4d4a9}
+#game .v50-rw.prem{border-color:#7a5ab0;background:#1e1838}
+#game .v50-rw.locked{filter:grayscale(.6);opacity:.75}
+#game .v50-rw.claimed{border-color:#e9c46f;box-shadow:inset 0 0 0 1px #e9c46f55}
+#game .v50-rw:not(:disabled){border-color:#f2d39a;box-shadow:0 0 0 2px #f2d39a55}
+#game .v50-rw img{width:52px;height:52px;object-fit:contain;border-radius:6px}
+#game .v50-rw b{font-size:24px;line-height:52px;color:#ffdc9e}
+#game .v50-rw small{font:700 9.5px/1.25 system-ui;color:#d5e5df}
+#game .v50-pass{margin:10px 0;padding:12px;border-radius:14px;border:1px solid #9a7ad8;background:linear-gradient(150deg,#2a1f4a,#101a2c)}
+#game .v50-pass p{margin:0 0 8px;font:12px/1.45 system-ui;color:#e2dcf2}
+#game .v50-ch{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+#game .v50-ch li{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;padding:10px 11px;border-radius:10px;background:#0f2a37;border:1px solid #2f5560;font:12.5px/1.35 system-ui}
+#game .v50-ch li.done{border-color:#4e9a7a;background:#123a32}
+#game .v50-ch li b{color:#ffdc9e;font:900 12px system-ui}
+#game .v50-ch li em{color:#a6e4cb;font:800 11px system-ui;font-style:normal}
+#game .v50-ch li.v50-reset{display:block;background:none;border:0;padding:2px 4px;color:#9fc4bd;font:11px system-ui}
+#game .v50-archive{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+#game .v50-archive li{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 10px;border-radius:10px;background:#0f2a37;border:1px solid #2f5560;font:12px system-ui}
+#game .v50-archive li span{flex:1;min-width:150px;color:#f1e3bd;font-weight:800}
+#game .v50-archive li small{color:#9fc4bd}
+#game .v50-archive .v50-secondary{min-height:36px}
+/* identity card + transfer in the profile sheet */
+#game .v50-identity{margin:10px 0}
+#game .v50-id-card{position:relative;display:flex;align-items:center;gap:12px;padding:12px;border-radius:14px;border:1px solid #71908e;background-size:cover;background-position:center;overflow:hidden}
+#game .v50-id-card::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#06121be6,#06121b88)}
+#game .v50-id-card>*{position:relative}
+#game .v50-id-card>div:nth-child(2){flex:1;display:flex;flex-direction:column;gap:4px}
+#game .v50-id-card .v50-kicker{font:italic 900 15px Georgia,serif;letter-spacing:.02em;color:#ffdc9e}
+#game .v50-emblem{width:34px;height:34px}
+#game .v50-id-card small{color:#b4d3ce;font:10.5px system-ui}
+#game .v50-transfer{margin:14px 0 6px;padding:12px;border-radius:14px;border:1px solid #2f5560;background:#0b2230}
+#game .v50-code{width:100%;box-sizing:border-box;margin-top:8px;border-radius:9px;border:1px solid #4f7472;background:#061620;color:#d8efe6;font:11px/1.4 ui-monospace,Menlo,monospace;padding:8px}
+#game .v50-code.hidden{display:none}
+#game .v50-hall-grid button{position:relative}
+/* deck counter card back */
+#game .v50-deckback{width:16px;height:22px;object-fit:cover;border-radius:3px;vertical-align:-5px;margin-right:6px;box-shadow:0 1px 3px #000a}
+/* lustre: cosmetic shine on the profile frame */
+#game .v50-id-preview[class*="lustre-"] .f{filter:drop-shadow(0 0 2px #ffe9a8)}
+#game .v50-id-preview.lustre-5 .f,#game .v50-id-preview.lustre-6 .f,#game .v50-id-preview.lustre-7 .f{filter:drop-shadow(0 0 5px #ffe9a8)}
+#game .v50-id-preview.lustre-8 .f,#game .v50-id-preview.lustre-9 .f,#game .v50-id-preview.lustre-10 .f{filter:drop-shadow(0 0 9px #ffe9a8) drop-shadow(0 0 3px #fff)}
+/* animated premium card back: a slow sheen, off when Reduce Motion is on */
+.v50-anim{position:relative;animation:v50sheen 3.2s ease-in-out infinite}
+@keyframes v50sheen{0%,100%{filter:brightness(1) saturate(1)}50%{filter:brightness(1.18) saturate(1.15)}}
+/* cosmetic effect layer: never intercepts touches */
+.v50-fx-layer{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:60}
+@media (prefers-reduced-motion:reduce){.v50-anim{animation:none}#game .v50-toast{transition:none}}

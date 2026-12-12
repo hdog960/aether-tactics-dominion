@@ -24,7 +24,7 @@ async function make(w){
  const page=await browser.newPage({viewport:{width:w,height:844},isMobile:true,hasTouch:true});
  page.on('pageerror',e=>errors.push(w+': '+e.message));
  page.on('dialog',d=>d.accept());
- await page.route(/v30-net\.js\?v=471/,r=>r.fulfill({
+ await page.route(/v30-net\.js\?v=(471|500)/,r=>r.fulfill({
   status:200,contentType:'text/javascript',body:fake
  }));
  await page.goto('http://127.0.0.1:8000/index.html',{waitUntil:'load'});

@@ -225,3 +225,29 @@ def backdrop(theme_name, w, h, seed, depth_blur=0.0):
     img = crop(src, w, h, r.uniform(.25, .75), r.uniform(.08, .9) if name != 'panorama.png' else .5, r.uniform(1.0, 1.5) if not wide else 1.0)
     if depth_blur: img = img * .35 + blur(img, depth_blur) * .65
     return img
+
+# Floor treatments for battlefield themes: no particles (nothing that could be read as a
+# spell or hazard), stone stays readable, and the cracks between paving stones carry
+# the theme. Terrain markers (high ground, rocks, springs) are drawn on top unchanged.
+GROUND = {
+ 'frozen':   ([(0, '#13263d'), (.45, '#4f7898'), (.8, '#bcd9ea'), (1, '#f2faff')], .62, '#e8f8ff', .3),
+ 'inferno':  ([(0, '#120604'), (.45, '#3b1a10'), (.8, '#7a4430'), (1, '#c08a62')], .7, '#ff7a1a', 1.0),
+ 'celestial':([(0, '#26244a'), (.45, '#6a6e9e'), (.8, '#d6cdb4'), (1, '#fffbea')], .5, '#ffd77a', .5),
+ 'emerald':  ([(0, '#08180f'), (.45, '#2d5a40'), (.8, '#8dbf98'), (1, '#e6ffe8')], .5, '#6dff9e', .28),
+ 'sunken':   ([(0, '#03141f'), (.45, '#1a5466'), (.8, '#6ab8b8'), (1, '#dffffa')], .65, '#9ff6ff', .32),
+ 'hollow':   ([(0, '#0a0912'), (.45, '#34304a'), (.8, '#8a84a6'), (1, '#e6e0ff')], .65, '#b49aff', .4),
+ 'royal':    ([(0, '#1a0f24'), (.45, '#5a3c6a'), (.8, '#c9a6b0'), (1, '#fff1dc')], .55, '#ffd27a', .45),
+ 'astral':   ([(0, '#07051a'), (.45, '#2a2260'), (.8, '#8a80c8'), (1, '#efe8ff')], .66, '#c9a8ff', .55),
+}
+def themed_ground(img, name, seed=1):
+    stops, amount, vein, glow = GROUND[name]
+    M = masks(img); lum = M['lum']
+    out = tone(img, lum, stops, amount)
+    # cracks: thin dark lines (black-hat of luminance)
+    bh = cv2.morphologyEx(lum, cv2.MORPH_BLACKHAT, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (7, 7)))
+    cracks = np.clip((bh - .035) * 9, 0, 1)
+    out = screen(out, hexc(vein), np.clip(cracks * glow, 0, 1) * .8)
+    out = screen(out, hexc(vein), blur(cracks, 2.5) * glow * .35)
+    if name == 'sunken': out = screen(out, hexc('#b8fff4'), caustics(*img.shape[:2], seed, 40) * .16)
+    if name == 'frozen': out = blend(out, hexc('#f2faff'), np.clip(fbm(*img.shape[:2], 90, seed, 4) - .62, 0, 1) * .9)
+    return np.clip(out, 0, 1)

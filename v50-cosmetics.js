@@ -116,18 +116,20 @@ function hookArt(){
 }
 function refreshArt(){try{window.dispatchEvent(new Event('aether-card-art-ready'))}catch(e){}}
 
-let bfImage=null,bfId=null;
+let bfImage=null,bfId=null,gdImage=null;
 function loadBattlefield(){
  const id=equipped('battlefield');
- if(id===bfId)return;bfId=id;bfImage=null;
+ if(id===bfId)return;bfId=id;bfImage=null;gdImage=null;
  if(!id)return;
+ if(items[id].ground){const g=new Image();g.decoding='async';g.onload=()=>{if(bfId===id){gdImage=g;emit()}};g.onerror=()=>diag('ground-missing',id);g.src=items[id].ground}
  const im=new Image();im.decoding='async';
  im.onload=()=>{if(bfId===id){bfImage=im;emit()}};
  im.onerror=()=>{diag('battlefield-missing',id);if(bfId===id){bfImage=null}};
  im.src=items[id].img;
 }
 function battlefieldImage(){return bfImage&&bfImage.complete&&bfImage.naturalWidth?bfImage:null}
-function battlefieldKey(){return(bfId||'')+(battlefieldImage()?':1':':0')}
+function groundImage(){return gdImage&&gdImage.complete&&gdImage.naturalWidth?gdImage:null}
+function battlefieldKey(){return(bfId||'')+(battlefieldImage()?':1':':0')+(groundImage()?'g':'')}
 
 // ---- combat effects (short, input-transparent, never during reduced motion) ----
 let fxCanvas=null,fxCtx=null,parts=[],raf=0;const sprites={};
@@ -211,7 +213,7 @@ function markSeen(id){if(items[id]&&!state.seen[id]){state.seen[id]=1;save()}}
 
 window.DominionCosmetics={
  data:DATA,catalogue:items,SLOTS,DEFAULTS,items:byCat,owns,ownedList,equip,unequip,equipped,equippedArt,unlockText,
- battlefieldImage,battlefieldKey,burst,grantFree,addLustre,markSeen,
+ battlefieldImage,groundImage,battlefieldKey,burst,grantFree,addLustre,markSeen,
  lustre:()=>state.lustre,lustreLevel:()=>Math.min(10,Math.floor(state.lustre/100)),
  isNew:id=>!state.seen[id]&&owns(id)&&!(items[id].unlock&&items[id].unlock.default),
  onChange(f){listeners.add(f);return()=>listeners.delete(f)},

@@ -2,8 +2,9 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 const source=fs.readFileSync('v30-net.js','utf8');
-assert(source.includes("trystero@0.26.0"),'Pinned Trystero transport expected');
-const script=source.replace("await import('https://esm.run/trystero@0.26.0')",'window.__trystero');
+// v5.0 ships the same pinned Trystero 0.26.0, bundled locally instead of fetched from a CDN.
+assert(source.includes("trystero@0.26.0")||source.includes("vendor/trystero-0.26.0.min.mjs"),'Pinned Trystero transport expected');
+const script=source.replace("await import('https://esm.run/trystero@0.26.0')",'window.__trystero').replace("await import('./vendor/trystero-0.26.0.min.mjs')",'window.__trystero');
 assert.notEqual(script,source,'Network module mock injection must be effective');
 const events=[],wire=[],rooms={};
 function createPeer(id){

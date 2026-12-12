@@ -22,7 +22,7 @@ async function createPage(width,height){
  const page=await browser.newPage({viewport:{width,height},deviceScaleFactor:2,isMobile:true,hasTouch:true});
  page.on('pageerror',e=>problems.push(width+'px '+e.message));
  page.on('dialog',d=>d.accept());
- await page.route(/v30-net\.js\?v=471/,route=>route.fulfill({status:200,contentType:'text/javascript',body:fakeTransport}));
+ await page.route(/v30-net\.js\?v=(471|500)/,route=>route.fulfill({status:200,contentType:'text/javascript',body:fakeTransport}));
  await page.goto('http://127.0.0.1:8000/index.html',{waitUntil:'load',timeout:45000});
  await page.waitForFunction(()=>window.AetherGame&&window.DominionNav&&window.AetherNet?.ready,null,{timeout:30000});
  await page.locator('#home-duel').click();

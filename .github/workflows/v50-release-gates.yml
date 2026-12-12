@@ -21,6 +21,9 @@ jobs:
       - run: node tools/v470_release_guard.mjs
       - run: node tools/v471_release_guard.mjs
       - run: node tools/v472_release_guard.mjs
+      - run: node tools/v50_release_guard.mjs
+      - run: node tools/v50_save_transfer_qa.mjs
+      - run: node tools/v50_chronicle_qa.mjs
       - name: Production and QA mirrors are byte-identical
         run: |
           cmp v45-engine.js v45-qa-engine.js
@@ -49,3 +52,8 @@ jobs:
       - run: node tools/v471_browser_qa.mjs
       - run: node tools/v472_handshake_browser_qa.mjs
       - run: node tools/v458_real_art_acceptance.mjs
+      - run: node tools/v470_browser_qa.mjs
+      - run: node tools/v50_browser_qa.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: v50-browser-screens, path: qa-evidence/v50-browser/, if-no-files-found: ignore, retention-days: 14}
