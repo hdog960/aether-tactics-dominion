@@ -16,7 +16,7 @@ check('Duel transport loads the bundled, checksummed Trystero',net.includes("imp
  read('vendor/SHA256SUMS').split('\n').filter(Boolean).every(l=>{const [h,f]=l.trim().split(/\s+/);return crypto.createHash('sha256').update(fs.readFileSync('vendor/'+f)).digest('hex')===h}));
 check('All entrypoints load the v5 modules, save guard before the engine',[html,alt,qa].every(h=>{
  const g=h.indexOf('v50-save-transfer.js'),e=Math.max(h.indexOf('v45-engine.js'),h.indexOf('v45-qa-engine.js'));
- return g>0&&e>g&&['v50-cosmetics-data.js','v50-store.js','v50-cosmetics.js','v50-chronicle.js','v50-ui.js','v50-ui.css'].every(t=>h.includes(t))}));
+ return g>0&&e>g&&['v50-cosmetics-data.js','v50-store.js','v50-cosmetics.js','v50-chronicle.js','v50-ads.js','v50-ui.js','v50-ui.css'].every(t=>h.includes(t))}));
 check('No public page enables the purchase mock',![html,alt].some(h=>/DOMINION_STOREKIT_MOCK/.test(h)));
 check('Purchase mock is locked to the isolated QA page and an explicit flag',/__qaIsolatedStorage===true&&window\.DOMINION_STOREKIT_MOCK===true&&\/qa-v39\\\.html\$\/\.test\(location\.pathname\)/.test(store));
 check('Paid ownership is never read from local storage',!/localStorage/.test(store)&&!/entitlements-v50/.test(cos));
@@ -52,6 +52,10 @@ const assets=JSON.parse(sw.match(/const ASSETS=(\[.*?\]);/s)[1].replace(/'/g,'"'
 check('PWA cache renamed for v5.0',/const CACHE='aether-dominion-v500-rc/.test(sw));
 check('PWA precaches every v5 module and the bundled transport',['v50-save-transfer.js','v50-cosmetics-data.js','v50-store.js','v50-cosmetics.js','v50-chronicle.js','v50-ui.js','v50-ui.css','vendor/trystero-0.26.0.min.mjs','v45-engine.js?v=500','v45-scene.js?v=500','v30-net.js?v=500'].every(t=>assets.some(a=>a.includes(t))));
 check('Every precached file exists',assets.every(a=>fs.existsSync(a.replace(/^\.\//,'').split('?')[0]||'index.html')));
+const ads=read('v50-ads.js');
+check('Ads: player-initiated only, capped at 5 per day, never in battle or duel',/DAILY_CAP=5/.test(ads)&&/Ads are never shown during a battle/.test(ads)&&/s\.mode==='online'\|\|s\.mode==='duel'/.test(ads)&&!/interstitial|banner/i.test(ads.replace(/no banners, no interstitials/,'')));
+check('Ads: reward only after the SDK reports it earned, idempotent grant id',/r\.rewarded!==true/.test(ads)&&/v50Grant\(gid/.test(ads));
+check('Ads: the web build never shows or simulates ads',/mode=plugin\(\)\?'native':mockAllowed\(\)\?'mock':'unavailable'/.test(ads)&&/qa-v39\\\.html\$/.test(ads));
 const pass=checks.every(c=>c.pass);
 console.log(JSON.stringify({guard:'v50_release_guard',pass,count:checks.length,failed:checks.filter(c=>!c.pass)},null,1));
 if(!pass)process.exitCode=1;

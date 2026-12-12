@@ -262,6 +262,27 @@ function renderTransfer(){
  box.querySelectorAll('[data-restore]').forEach(b=>b.onclick=()=>{if(!window.confirm('Restore this recovery copy? Your current progress will be kept as another recovery copy.'))return;const r=SV().restoreRecovery(+b.dataset.restore);msg.textContent=r.ok?'Restored. Reloading…':r.error;if(r.ok)setTimeout(()=>location.reload(),700)});
 }
 
+// ---------------------------------------------------------------- optional rewarded ads (iPhone app only)
+const AD=()=>window.DominionAds;
+function adsOn(){return AD()&&AD().mode!=='unavailable'&&shopOpen()}
+function adButton(slot,label){const c=AD().canOffer(slot);return`<button type="button" class="v50-ad" data-ad="${slot}" ${c.ok?'':'disabled'} title="${esc(c.ok?'':c.reason)}">▶ <strong>${esc(label)}</strong><small>${esc(c.ok?'Optional ad · '+AD().REWARDS[slot].text:c.reason)}</small></button>`}
+async function runAd(slot,btn){if(btn)btn.disabled=true;const r=await AD().watch(slot);toast(r.message);renderAds()}
+function renderAds(){
+ const home=$('#home-screen');let row=$('#v50-ads');
+ if(!adsOn()){if(row)row.remove();const v=$('#v50-ad-victory');if(v)v.remove();const f=$('#v50-ad-forge');if(f)f.remove();return}
+ if(home&&!row){row=el('div','v50-ads');row.id='v50-ads';const anchor=$('#v50-hall');home.insertBefore(row,anchor?anchor.nextSibling:null)}
+ if(row){row.innerHTML=`<div class="hall-section-title">OPTIONAL BONUSES · ${AD().left()} LEFT TODAY</div><div class="v50-ad-row">${adButton('daily','Daily bonus')}${adButton('chest','Reward chest')}${adButton('lustre','Lustre')}</div>`;
+  row.querySelectorAll('[data-ad]').forEach(b=>b.onclick=()=>runAd(b.dataset.ad,b))}
+ const go=$('#gameover:not(.hidden) .modal');let v=$('#v50-ad-victory');
+ if(go&&AD().canOffer('victory').ok){if(!v){v=el('div','v50-ad-victory');v.id='v50-ad-victory';go.appendChild(v)}
+  const g=Math.max(10,Math.min(300,Math.round((AD().lastVictory().gold||0)*.5)));
+  v.innerHTML=`<button type="button" class="v50-ad" data-ad="victory">▶ <strong>Optional: +${g} gold</strong><small>Watch a short ad. Your victory rewards are already yours.</small></button>`;
+  v.querySelector('button').onclick=e=>runAd('victory',e.currentTarget)}
+ else if(v)v.remove();
+ const forge=$('#player-profile .profile-body');let f=$('#v50-ad-forge');
+ if(forge){if(!f){f=el("div","v50-ad-forge");f.id="v50-ad-forge";const idc=$("#v50-identity");forge.insertBefore(f,idc?idc.nextSibling:forge.firstChild)}f.innerHTML=adButton('forge','Forge bonus');f.querySelector('button').onclick=e=>runAd('forge',e.currentTarget)}
+}
+
 // ---------------------------------------------------------------- card back on the deck counter
 function deckBadge(){
  const label=$('.hand-label');if(!label||!C())return;
@@ -271,7 +292,9 @@ function deckBadge(){
 }
 
 function boot(){
- hall();profileSections();deckBadge();
+ hall();profileSections();deckBadge();renderAds();
+ AD()&&AD().onChange(renderAds);
+ const go=$('#gameover');if(go&&window.MutationObserver)new MutationObserver(renderAds).observe(go,{attributes:true,attributeFilter:['class']});
  C()&&C().onChange(()=>{deckBadge();renderIdentity();refreshHall()});
  ST()&&ST().onChange(()=>{renderIdentity();if(sheetEl&&!sheetEl.classList.contains('hidden'))renderMarket()});
  CH()&&CH().onChange(()=>{refreshHall();if(chronEl&&!chronEl.classList.contains('hidden'))renderChronicle()});

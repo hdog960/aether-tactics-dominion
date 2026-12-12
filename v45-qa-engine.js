@@ -442,12 +442,14 @@ function awardMatch(){
  if(ids.length>200)for(const id of ids.slice(0,ids.length-200))delete profile.claimed[id];
  saveProfile();
  // v5.0 Dominion Chronicle: one read-only summary per finished solo match (deduplicated by matchId there too).
- try{window.DominionChronicle?.onMatch?.({matchId:S.matchId,victory,drawn,rounds:S.round||1,missionId:S.missionId||null,
+ try{const summary={matchId:S.matchId,victory,drawn,gold:coins,rounds:S.round||1,missionId:S.missionId||null,
   storyClear,stars,gauntlet:gauntletResult?gauntletResult.outcome||gauntletResult.status||true:null,gauntletRun:!!S.gauntletRunId,
   played:(S.usedCards?.[localSeat]||[]).slice(),spells:(S.usedCards?.[localSeat]||[]).filter(k=>D[k]?.spell).length,
   summons:(S.usedCards?.[localSeat]||[]).filter(k=>D[k]&&!D[k].spell).length,
   springTurns:(S.v50Springs||[0,0])[localSeat]||0,masteryRewards:(masteryRewards||[]).length,contractRewards:(contractRewards||[]).length,
-  aiTier:S.aiTier||null})}catch(e){}
+  aiTier:S.aiTier||null};
+  window.DominionChronicle?.onMatch?.(summary);
+  window.dispatchEvent?.(new CustomEvent('dominion-match-finished',{detail:summary}))}catch(e){}
  return record;
 }
 // v5.0: bounded, idempotent reward grant for Dominion Chronicle free-track tiers and

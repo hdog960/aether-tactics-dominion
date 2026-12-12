@@ -138,3 +138,11 @@
 /* cosmetic effect layer: never intercepts touches */
 .v50-fx-layer{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:60}
 @media (prefers-reduced-motion:reduce){.v50-anim{animation:none}#game .v50-toast{transition:none}}
+
+/* optional rewarded ads (iPhone app only) */
+#game .v50-ad-row{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+#game .v50-ad{display:flex;flex-direction:column;align-items:center;gap:3px;min-height:64px;padding:8px 5px;border-radius:11px;border:1px dashed #6a8a86;background:#10293a;color:#e4d4a9;font:15px system-ui;text-align:center;width:100%}
+#game .v50-ad strong{font:850 10.5px system-ui}
+#game .v50-ad small{font:9.5px/1.3 system-ui;color:#a9cbc5}
+#game .v50-ad:disabled{opacity:.55}
+#game .v50-ad-victory,#game .v50-ad-forge{margin-top:10px}
