@@ -1,7 +1,7 @@
 {
  "suite": "v50_seeded_battle_suite",
  "engine": "v45-engine.js",
- "engineSha256": "cd928f18af8d05ea31c672ec98dacea6942028ca519269ccdaa6734fa1038514",
+ "engineSha256": "dc52713c33c4776f6f3a7a9aec1a4819b0e2dd4176bc0a78b86b97e7ce9e8aa7",
  "samplesPerPlan": 12,
  "ranks": [
   1,
@@ -579,5 +579,5 @@
  "isolatedKeysWritten": [
   "aether-dominion-v04"
  ],
- "seconds": 25.2
+ "seconds": 24.9
 }

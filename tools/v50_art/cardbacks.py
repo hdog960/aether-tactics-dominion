@@ -120,7 +120,8 @@ def field(spec, seed):
     if spec.get('scene'):
         from scenes import scene
         if spec.get('layout') == 'arch':
-            sc = scene(spec['scene'], 110, 200, seed, horizon=.62, detail=2)
+            from regrade import backdrop
+            sc = backdrop(spec['scene'], 110, 200, seed)
             m = np.zeros((H, W), np.float32); cx, cy = W / 2, H / 2
             pts = [(cx - 50, cy + 86), (cx - 50, cy - 38)] + [(cx - 50 * math.cos(t), cy - 38 - 65 * math.sin(t)) for t in np.linspace(0, math.pi, 30)] + [(cx + 50, cy + 86)]
             cv2.fillPoly(m, [np.array(pts, np.int32)], 1, cv2.LINE_AA)
@@ -128,7 +129,8 @@ def field(spec, seed):
             full[y0:y0 + 200, x0:x0 + 110] = sc
             img = blend(img, full, m)
         else:
-            sc = scene(spec['scene'], W, H, seed, horizon=.7)
+            from regrade import backdrop
+            sc = backdrop(spec['scene'], W, H, seed)
             img = img * .45 + sc * .55
     return img
 

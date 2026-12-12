@@ -440,8 +440,38 @@ function awardMatch(){
  // Keep a limited anti-duplicate history across reloads.
  const ids=Object.keys(profile.claimed);
  if(ids.length>200)for(const id of ids.slice(0,ids.length-200))delete profile.claimed[id];
- saveProfile();return record;
+ saveProfile();
+ // v5.0 Dominion Chronicle: one read-only summary per finished solo match (deduplicated by matchId there too).
+ try{window.DominionChronicle?.onMatch?.({matchId:S.matchId,victory,drawn,rounds:S.round||1,missionId:S.missionId||null,
+  storyClear,stars,gauntlet:gauntletResult?gauntletResult.outcome||gauntletResult.status||true:null,gauntletRun:!!S.gauntletRunId,
+  played:(S.usedCards?.[localSeat]||[]).slice(),spells:(S.usedCards?.[localSeat]||[]).filter(k=>D[k]?.spell).length,
+  summons:(S.usedCards?.[localSeat]||[]).filter(k=>D[k]&&!D[k].spell).length,
+  springTurns:(S.v50Springs||[0,0])[localSeat]||0,masteryRewards:(masteryRewards||[]).length,contractRewards:(contractRewards||[]).length,
+  aiTier:S.aiTier||null})}catch(e){}
+ return record;
 }
+// v5.0: bounded, idempotent reward grant for Dominion Chronicle free-track tiers and
+// verified rewarded-ad bonuses. Grants only resources the base game already awards
+// for play (gold, commander XP, copies of existing cards). Each grantId pays once.
+function v50Grant(grantId,g){
+ if(typeof grantId!=='string'||!/^[a-z0-9:._-]{3,80}$/i.test(grantId))return{error:'bad id'};
+ if(!profile.v50Grants||typeof profile.v50Grants!=='object')profile.v50Grants={};
+ if(profile.v50Grants[grantId])return{duplicate:true};
+ const gold=Math.max(0,Math.min(1000,Math.floor(Number(g?.gold)||0)));
+ const xp=Math.max(0,Math.min(1000,Math.floor(Number(g?.xp)||0)));
+ const copies={};
+ for(const [k,n] of Object.entries(g?.copies||{}))if(CARD_KEYS.includes(k))copies[k]=Math.max(0,Math.min(5,Math.floor(Number(n)||0)));
+ profile.gold+=gold;profile.xp+=xp;
+ for(const [k,n] of Object.entries(copies))profile.copies[k]=(profile.copies[k]||0)+n;
+ const oldLevel=profile.level;
+ while(profile.xp>=xpNeeded(profile.level)&&profile.level<100){profile.xp-=xpNeeded(profile.level);profile.level++}
+ profile.v50Grants[grantId]=Date.now();
+ const keys=Object.keys(profile.v50Grants);
+ if(keys.length>4000)for(const k of keys.slice(0,keys.length-4000))delete profile.v50Grants[k];
+ saveProfile();
+ return{ok:true,gold,xp,copies,levelUp:profile.level>oldLevel,level:profile.level};
+}
+function v50Granted(grantId){return!!(profile.v50Grants&&profile.v50Grants[grantId])}
 function masteryStatus(){
  const tiers=[4,12,30];
  return CARD_KEYS.map(k=>{
@@ -1643,6 +1673,7 @@ function next(t){
    }
   }else if(S.round>ROUND_LIMIT){endByScore();return}
  }
+ if(mode==='ai')(S.v50Springs||(S.v50Springs=[0,0]))[t]+=onSpring(t); // v5.0 Chronicle statistic, solo only
  S.turn=1-t;S.energy[S.turn]=Math.min(10,S.cap+onSpring(S.turn));
  S.cycled[S.turn]=false;
  S.units.filter(u=>u.team===S.turn).forEach(u=>{u.moved=false;u.attacked=false;u.stride=0;u.runeCharge=0});
@@ -2716,7 +2747,7 @@ window.addEventListener('aether-card-art-ready',()=>{
  if(!$('deck-builder').classList.contains('hidden'))deckStatus();
  render();
 });
-window.AetherGame={get:()=>S,startAI,startQuickMatch,startOnline,startMission,startGauntlet,continueGauntlet,gauntletStatus,masteryStatus,masteryContractsStatus,campaign:campaignStatus,missions:CONQUEST,apply,publish,profile:profileSummary,upgradeCard,cardLevel,
+window.AetherGame={v50Grant,v50Granted,get:()=>S,startAI,startQuickMatch,startOnline,startMission,startGauntlet,continueGauntlet,gauntletStatus,masteryStatus,masteryContractsStatus,campaign:campaignStatus,missions:CONQUEST,apply,publish,profile:profileSummary,upgradeCard,cardLevel,
  campaignCounsel,
  loadouts:()=>({active:deckSlots.active,selected:selectedSlot,
   slots:deckSlots.slots.map(slot=>slot?

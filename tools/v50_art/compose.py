@@ -3,6 +3,7 @@ import math
 import numpy as np, cv2
 from paint import *
 from scenes import scene, THEMES
+from regrade import backdrop
 from figures import scaled
 from cardbacks import METALS, metal_grad
 from sigils import SIGILS
@@ -36,11 +37,13 @@ def place(canvas, fig, x, y, theme, rim=True, shadow=True, aura=True):
     return canvas
 
 def card_art(card, theme, comp, seed, W=256, H=192):
-    img = scene(theme, W, H, seed, horizon=.66, detail=1.6)
-    fig, hires = scaled(card, height=int(H * (.98 if comp == 'full' else 1.75)))
+    img = backdrop(theme, W, H, seed, depth_blur=1.6) * .92
+    fig, hires = scaled(card, height=int(H * {'full': .98, 'close': 1.75, 'wide': .82}[comp]))
+    if comp == 'wide': fig = fig[:, ::-1].copy()
     fig = grade(fig, theme)
     fh, fw = fig.shape[:2]
     if comp == 'full': x, y = (W - fw) / 2, H - fh - 2
+    elif comp == 'wide': x, y = W * .06, H - fh - 4   # mirrored, off-centre, more of the world visible
     else: x, y = (W - fw) / 2 + W * .05, -fh * .05  # heroic close-up: head and torso
     img = place(img, fig, x, y, theme, aura=True)
     T = THEMES[theme]; kind, pc, pn = T['parts']
@@ -49,7 +52,7 @@ def card_art(card, theme, comp, seed, W=256, H=192):
     return vignette(img, .35)
 
 def portrait(card, theme, seed, S=256):
-    img = scene(theme, S, S, seed, horizon=.75, detail=1.4)
+    img = backdrop(theme, S, S, seed, depth_blur=2.0) * .9
     img = screen(img, hexc(THEMES[theme]['light']), radial(S, S, S / 2, S * .42, S * .55) ** 2 * .45)
     fig, hires = scaled(card, height=int(S * 1.55))
     fig = grade(fig, theme, .25); fh, fw = fig.shape[:2]
@@ -163,5 +166,6 @@ def effect_preview(spec, seed, S=160):
     return vignette(img, .4)
 
 def banner(theme, title, seed, W=720, H=220):
-    img = scene(theme, W, H, seed, horizon=.7, detail=1.2, title_space=.38)
-    return img
+    img = backdrop(theme, W, H, seed)
+    band = np.clip(1 - np.abs(np.linspace(0, 1, H)[:, None] - .5) / .38, 0, 1)
+    return vignette(img * (1 - .4 * band)[..., None], .35)

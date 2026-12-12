@@ -1,267 +1,267 @@
 {
  "assets": {
-  "art.M.storm": {
-   "bytes": 10494,
-   "path": "art/cosmetics/cardart/art.M.storm.webp",
-   "sha": "f5fdbbd6dfd4dd16"
-  },
-  "art.N.verdant": {
-   "bytes": 10872,
-   "path": "art/cosmetics/cardart/art.N.verdant.webp",
-   "sha": "787c7f20fbcc06c8"
-  },
-  "art.O.frozen": {
-   "bytes": 9638,
-   "path": "art/cosmetics/cardart/art.O.frozen.webp",
-   "sha": "81c579dc3d7dc08c"
-  },
-  "art.P.rift": {
-   "bytes": 8404,
-   "path": "art/cosmetics/cardart/art.P.rift.webp",
-   "sha": "1314f0ee5a4a9ad5"
-  },
   "art.Q.celestial": {
-   "bytes": 11706,
+   "bytes": 13960,
    "path": "art/cosmetics/cardart/art.Q.celestial.webp",
-   "sha": "93b3914091d62215"
+   "sha": "a7902949b3dd732e"
+  },
+  "art.Q.royal": {
+   "bytes": 13758,
+   "path": "art/cosmetics/cardart/art.Q.royal.webp",
+   "sha": "89c6c37817d1712e"
   },
   "art.Q.sunken": {
-   "bytes": 9810,
+   "bytes": 11346,
    "path": "art/cosmetics/cardart/art.Q.sunken.webp",
-   "sha": "321e5acbb2168193"
+   "sha": "5868dbe82e2ff557"
+  },
+  "art.R.frozen": {
+   "bytes": 14048,
+   "path": "art/cosmetics/cardart/art.R.frozen.webp",
+   "sha": "ad55fb8f6f150fca"
   },
   "art.R.inferno": {
-   "bytes": 8936,
+   "bytes": 11344,
    "path": "art/cosmetics/cardart/art.R.inferno.webp",
-   "sha": "03e96f7ab3bb6bf9"
+   "sha": "800af768906fdd52"
   },
   "art.S.forgotten": {
-   "bytes": 10070,
+   "bytes": 12702,
    "path": "art/cosmetics/cardart/art.S.forgotten.webp",
-   "sha": "b62618b94ef4e7ca"
+   "sha": "5f6016486e9b9736"
+  },
+  "art.S.hollow": {
+   "bytes": 15816,
+   "path": "art/cosmetics/cardart/art.S.hollow.webp",
+   "sha": "9ac176892b2041bf"
   },
   "art.T.gilded": {
-   "bytes": 11050,
+   "bytes": 14706,
    "path": "art/cosmetics/cardart/art.T.gilded.webp",
-   "sha": "0fc2873ac31b3d10"
+   "sha": "fc37793c574d19b2"
+  },
+  "art.T.royal": {
+   "bytes": 12528,
+   "path": "art/cosmetics/cardart/art.T.royal.webp",
+   "sha": "fa6da17b153dcc56"
   },
   "art.T.storm": {
-   "bytes": 8784,
+   "bytes": 12120,
    "path": "art/cosmetics/cardart/art.T.storm.webp",
-   "sha": "ad483b3b3e424273"
+   "sha": "d124b96aedfd85a5"
   },
   "art.Y.crimson": {
-   "bytes": 11602,
+   "bytes": 15070,
    "path": "art/cosmetics/cardart/art.Y.crimson.webp",
-   "sha": "438e600441124e60"
+   "sha": "9346d195565f8285"
+  },
+  "art.Y.forgotten": {
+   "bytes": 11886,
+   "path": "art/cosmetics/cardart/art.Y.forgotten.webp",
+   "sha": "3e4d3a1c2cef2d3f"
   },
   "art.Y.hollow": {
-   "bytes": 8444,
+   "bytes": 9802,
    "path": "art/cosmetics/cardart/art.Y.hollow.webp",
-   "sha": "c36b9cf96daf0353"
+   "sha": "9eac7e14f2813f67"
+  },
+  "art.Z.astral": {
+   "bytes": 10118,
+   "path": "art/cosmetics/cardart/art.Z.astral.webp",
+   "sha": "2e147e1f47a5599c"
   },
   "art.Z.crimson": {
-   "bytes": 10750,
+   "bytes": 14762,
    "path": "art/cosmetics/cardart/art.Z.crimson.webp",
-   "sha": "264e04478a7c34a5"
+   "sha": "1994d594c5286c4a"
   },
   "art.Z.inferno": {
-   "bytes": 12768,
+   "bytes": 14058,
    "path": "art/cosmetics/cardart/art.Z.inferno.webp",
-   "sha": "f922dc37376eb7bc"
+   "sha": "f40ac13e57ef9802"
   },
   "art.aa.ancients": {
-   "bytes": 12516,
+   "bytes": 14604,
    "path": "art/cosmetics/cardart/art.aa.ancients.webp",
-   "sha": "2d48000cae879ce7"
+   "sha": "5cdc131c2b1637c7"
+  },
+  "art.aa.verdant": {
+   "bytes": 15000,
+   "path": "art/cosmetics/cardart/art.aa.verdant.webp",
+   "sha": "ba7fc39c02f9fffb"
   },
   "art.ab.celestial": {
-   "bytes": 9642,
+   "bytes": 13346,
    "path": "art/cosmetics/cardart/art.ab.celestial.webp",
-   "sha": "4e36c74b42cfd00c"
+   "sha": "0a93d60312fc836d"
+  },
+  "art.ab.royal": {
+   "bytes": 14392,
+   "path": "art/cosmetics/cardart/art.ab.royal.webp",
+   "sha": "bf9d869370a728ea"
   },
   "art.ab.sunken": {
-   "bytes": 12338,
+   "bytes": 13790,
    "path": "art/cosmetics/cardart/art.ab.sunken.webp",
-   "sha": "5ee6b246379b95e5"
+   "sha": "e05a4694c8f26f2d"
   },
   "art.ag.aether": {
-   "bytes": 13704,
+   "bytes": 15434,
    "path": "art/cosmetics/cardart/art.ag.aether.webp",
-   "sha": "23af78c29752050b"
+   "sha": "58360294cca29d41"
   },
   "art.ag.gilded": {
-   "bytes": 10332,
+   "bytes": 12768,
    "path": "art/cosmetics/cardart/art.ag.gilded.webp",
-   "sha": "3e28048411fc900d"
+   "sha": "0c1c24f1cbcc9038"
   },
   "art.ah.astral": {
-   "bytes": 9204,
+   "bytes": 9440,
    "path": "art/cosmetics/cardart/art.ah.astral.webp",
-   "sha": "664796c3653e40c5"
+   "sha": "5fd6946592efd113"
   },
   "art.ah.storm": {
-   "bytes": 9682,
+   "bytes": 10724,
    "path": "art/cosmetics/cardart/art.ah.storm.webp",
-   "sha": "eb4666b5f5db11b5"
+   "sha": "c91c3445ec6e3ed9"
   },
   "art.ai.emerald": {
-   "bytes": 9832,
+   "bytes": 13640,
    "path": "art/cosmetics/cardart/art.ai.emerald.webp",
-   "sha": "85ec8532846585d8"
+   "sha": "b4842a8c28020be8"
+  },
+  "art.ai.rift": {
+   "bytes": 14314,
+   "path": "art/cosmetics/cardart/art.ai.rift.webp",
+   "sha": "5ba398b2d38f62cd"
   },
   "art.aj.astral": {
    "bytes": 15366,
    "path": "art/cosmetics/cardart/art.aj.astral.webp",
-   "sha": "3002ecc37b12de5a"
+   "sha": "f5049a9153e567a4"
   },
   "art.aj.frozen": {
-   "bytes": 12020,
+   "bytes": 13144,
    "path": "art/cosmetics/cardart/art.aj.frozen.webp",
-   "sha": "0b4ac124d305c27f"
+   "sha": "1f9eacc98dd4d56e"
   },
-  "art.b.royal": {
-   "bytes": 10350,
-   "path": "art/cosmetics/cardart/art.b.royal.webp",
-   "sha": "89a57bfbdac87cf8"
-  },
-  "art.f.astral": {
-   "bytes": 9642,
-   "path": "art/cosmetics/cardart/art.f.astral.webp",
-   "sha": "e50bb1b5cf5e6389"
-  },
-  "art.g.inferno": {
-   "bytes": 10208,
-   "path": "art/cosmetics/cardart/art.g.inferno.webp",
-   "sha": "e64c90a9ad3353ab"
-  },
-  "art.r.royal": {
-   "bytes": 9556,
-   "path": "art/cosmetics/cardart/art.r.royal.webp",
-   "sha": "641ed2b821f20521"
-  },
-  "art.s.rift": {
-   "bytes": 8190,
-   "path": "art/cosmetics/cardart/art.s.rift.webp",
-   "sha": "3d2c954357cee0d4"
-  },
-  "art.v.royal": {
-   "bytes": 10058,
-   "path": "art/cosmetics/cardart/art.v.royal.webp",
-   "sha": "720ab548fab2cec1"
+  "art.aj.gilded": {
+   "bytes": 14730,
+   "path": "art/cosmetics/cardart/art.aj.gilded.webp",
+   "sha": "c5db30ff0f57e74f"
   },
   "bf.ashen": {
-   "bytes": 72934,
+   "bytes": 197814,
    "path": "art/cosmetics/battlefields/bf.ashen.jpg",
-   "sha": "c63e1eb8bdb39ddf",
+   "sha": "5c86f0d75a138acb",
    "thumb": "art/cosmetics/battlefields/bf.ashen-thumb.jpg"
   },
   "bf.astral": {
-   "bytes": 83129,
+   "bytes": 162426,
    "path": "art/cosmetics/battlefields/bf.astral.jpg",
-   "sha": "3433e4431d3d30d8",
+   "sha": "221343fe6cf2ffe6",
    "thumb": "art/cosmetics/battlefields/bf.astral-thumb.jpg"
   },
   "bf.celestial": {
-   "bytes": 78988,
+   "bytes": 197119,
    "path": "art/cosmetics/battlefields/bf.celestial.jpg",
-   "sha": "e6cc9908c57247c7",
+   "sha": "2908221ec449636b",
    "thumb": "art/cosmetics/battlefields/bf.celestial-thumb.jpg"
   },
   "bf.emerald": {
-   "bytes": 78327,
+   "bytes": 197046,
    "path": "art/cosmetics/battlefields/bf.emerald.jpg",
-   "sha": "eca353ab853bb60e",
+   "sha": "88113dcf3d8b5bba",
    "thumb": "art/cosmetics/battlefields/bf.emerald-thumb.jpg"
   },
   "bf.frozen": {
-   "bytes": 88632,
+   "bytes": 205620,
    "path": "art/cosmetics/battlefields/bf.frozen.jpg",
-   "sha": "eff610346588fc95",
+   "sha": "0fbf461b8f79e8b5",
    "thumb": "art/cosmetics/battlefields/bf.frozen-thumb.jpg"
   },
   "bf.hollow": {
-   "bytes": 69595,
+   "bytes": 181859,
    "path": "art/cosmetics/battlefields/bf.hollow.jpg",
-   "sha": "e95e0a4d7b398bc7",
+   "sha": "ae5dbd9242195e8e",
    "thumb": "art/cosmetics/battlefields/bf.hollow-thumb.jpg"
   },
   "bf.royal": {
-   "bytes": 73775,
+   "bytes": 205942,
    "path": "art/cosmetics/battlefields/bf.royal.jpg",
-   "sha": "67617e10bb34879e",
+   "sha": "3c855bf8e1330d72",
    "thumb": "art/cosmetics/battlefields/bf.royal-thumb.jpg"
   },
   "bf.sunken": {
-   "bytes": 74389,
+   "bytes": 243986,
    "path": "art/cosmetics/battlefields/bf.sunken.jpg",
-   "sha": "32e09c3c3ffcf845",
+   "sha": "74aa3e1af4883e77",
    "thumb": "art/cosmetics/battlefields/bf.sunken-thumb.jpg"
   },
   "bn.default": {
-   "bytes": 16679,
+   "bytes": 40855,
    "path": "art/cosmetics/banners/bn.default.jpg",
-   "sha": "b520528d6b9f864e"
+   "sha": "c3c4d5ffca8a506e"
   },
   "bn.s.ancients": {
-   "bytes": 16022,
+   "bytes": 50243,
    "path": "art/cosmetics/banners/bn.s.ancients.jpg",
-   "sha": "f4e823a38ecda546"
+   "sha": "8d290db08215cc93"
   },
   "bn.s.astral": {
-   "bytes": 19690,
+   "bytes": 27697,
    "path": "art/cosmetics/banners/bn.s.astral.jpg",
-   "sha": "7a14214fd626c6a8"
+   "sha": "57bd7f86b32ea10e"
   },
   "bn.s.celestial": {
-   "bytes": 17852,
+   "bytes": 47265,
    "path": "art/cosmetics/banners/bn.s.celestial.jpg",
-   "sha": "1b49b51e9beac7e2"
+   "sha": "68efb61b8f710d6c"
   },
   "bn.s.crimson": {
-   "bytes": 15672,
+   "bytes": 47319,
    "path": "art/cosmetics/banners/bn.s.crimson.jpg",
-   "sha": "a95dddca84fc4609"
+   "sha": "d8f0aeb524810ad4"
   },
   "bn.s.emerald": {
-   "bytes": 18763,
+   "bytes": 46087,
    "path": "art/cosmetics/banners/bn.s.emerald.jpg",
-   "sha": "85e55c6a1a28cb7e"
+   "sha": "76b25d463f7ac711"
   },
   "bn.s.forgotten": {
-   "bytes": 15238,
+   "bytes": 46951,
    "path": "art/cosmetics/banners/bn.s.forgotten.jpg",
-   "sha": "1ab7d5c6c5d63ada"
+   "sha": "435c2c306c0247be"
   },
   "bn.s.frozen": {
-   "bytes": 18884,
+   "bytes": 43275,
    "path": "art/cosmetics/banners/bn.s.frozen.jpg",
-   "sha": "69480f03adab48a9"
+   "sha": "6775dbb21fc8eb9c"
   },
   "bn.s.gilded": {
-   "bytes": 16798,
+   "bytes": 48785,
    "path": "art/cosmetics/banners/bn.s.gilded.jpg",
-   "sha": "d89186dd92fdc78c"
+   "sha": "5bc3cd375c241f6c"
   },
   "bn.s.hollow": {
-   "bytes": 16609,
+   "bytes": 34465,
    "path": "art/cosmetics/banners/bn.s.hollow.jpg",
-   "sha": "14499f623bbe44c4"
+   "sha": "44dc6478f7595a2c"
   },
   "bn.s.inferno": {
-   "bytes": 16942,
+   "bytes": 37083,
    "path": "art/cosmetics/banners/bn.s.inferno.jpg",
-   "sha": "adfd10d038a19702"
+   "sha": "ad73901d65cb1992"
   },
   "bn.s.storm": {
-   "bytes": 18227,
+   "bytes": 44900,
    "path": "art/cosmetics/banners/bn.s.storm.jpg",
-   "sha": "ac3699f490021cdf"
+   "sha": "c7e15ac392966305"
   },
   "bn.s.sunken": {
-   "bytes": 16551,
+   "bytes": 44808,
    "path": "art/cosmetics/banners/bn.s.sunken.jpg",
-   "sha": "2cc4c5a19a5b65c3"
+   "sha": "0fc8f7f666b81146"
   },
   "cb.aether": {
    "bytes": 24972,
@@ -299,9 +299,9 @@
    "sha": "765d2ec464ed1bfd"
   },
   "cb.moonlit": {
-   "bytes": 16862,
+   "bytes": 20060,
    "path": "art/cosmetics/cardbacks/cb.moonlit.webp",
-   "sha": "e2cecf09a2968363"
+   "sha": "ed67bb50a10dcd83"
   },
   "cb.prism": {
    "bytes": 22840,
@@ -309,9 +309,9 @@
    "sha": "086e1c5848f8a45c"
   },
   "cb.rift": {
-   "bytes": 17430,
+   "bytes": 21424,
    "path": "art/cosmetics/cardbacks/cb.rift.webp",
-   "sha": "eeaa5a1a9ae5ddb4"
+   "sha": "496d8bb73f62e0f6"
   },
   "cb.s.ancients": {
    "bytes": 19052,
@@ -324,9 +324,9 @@
    "sha": "ae3a833058763690"
   },
   "cb.s.celestial": {
-   "bytes": 21514,
+   "bytes": 25090,
    "path": "art/cosmetics/cardbacks/cb.s.celestial.webp",
-   "sha": "7bc28851a873e5ce"
+   "sha": "748ee5d0435d078f"
   },
   "cb.s.crimson": {
    "bytes": 18002,
@@ -344,9 +344,9 @@
    "sha": "194673b08c15f6e8"
   },
   "cb.s.frozen": {
-   "bytes": 20506,
+   "bytes": 24362,
    "path": "art/cosmetics/cardbacks/cb.s.frozen.webp",
-   "sha": "3686a844999ec419"
+   "sha": "48a02ae530743220"
   },
   "cb.s.gilded": {
    "bytes": 23634,
@@ -354,9 +354,9 @@
    "sha": "ded1a787c3858394"
   },
   "cb.s.hollow": {
-   "bytes": 12742,
+   "bytes": 15784,
    "path": "art/cosmetics/cardbacks/cb.s.hollow.webp",
-   "sha": "3fc810924b2d8f57"
+   "sha": "3dff8ea646ac993f"
   },
   "cb.s.inferno": {
    "bytes": 27212,
@@ -379,9 +379,9 @@
    "sha": "2e505951ce737e14"
   },
   "cb.verdant": {
-   "bytes": 18940,
+   "bytes": 22538,
    "path": "art/cosmetics/cardbacks/cb.verdant.webp",
-   "sha": "c3ec16977803eb1a"
+   "sha": "bb57bbb336d1f5d1"
   },
   "em.default": {
    "bytes": 5464,
@@ -640,105 +640,105 @@
    "sha": "3bc35c758a4ae5c2",
    "sprite": "art/cosmetics/effects/fx.verdantbloom-sprite.png"
   },
-  "pt.M": {
-   "bytes": 10276,
-   "path": "art/cosmetics/portraits/pt.M.webp",
-   "sha": "6a785d52d298d5bc"
+  "pt.Q.royal": {
+   "bytes": 16238,
+   "path": "art/cosmetics/portraits/pt.Q.royal.webp",
+   "sha": "ef52a2d6e932321c"
   },
-  "pt.N": {
-   "bytes": 11170,
-   "path": "art/cosmetics/portraits/pt.N.webp",
-   "sha": "c2bd90e93d136074"
+  "pt.Q.sunken": {
+   "bytes": 14836,
+   "path": "art/cosmetics/portraits/pt.Q.sunken.webp",
+   "sha": "706bce6b53fdf5b1"
   },
-  "pt.O": {
-   "bytes": 8466,
-   "path": "art/cosmetics/portraits/pt.O.webp",
-   "sha": "09898481b2d874d4"
+  "pt.R.ancients": {
+   "bytes": 14058,
+   "path": "art/cosmetics/portraits/pt.R.ancients.webp",
+   "sha": "1df5cac7e5ebf052"
   },
-  "pt.P": {
-   "bytes": 9138,
-   "path": "art/cosmetics/portraits/pt.P.webp",
-   "sha": "0ec556fd6527af9a"
+  "pt.S.forgotten": {
+   "bytes": 17648,
+   "path": "art/cosmetics/portraits/pt.S.forgotten.webp",
+   "sha": "f2ced116dff943e6"
   },
-  "pt.Q": {
-   "bytes": 14264,
-   "path": "art/cosmetics/portraits/pt.Q.webp",
-   "sha": "455b1d99509eaa5e"
+  "pt.T.verdant": {
+   "bytes": 15236,
+   "path": "art/cosmetics/portraits/pt.T.verdant.webp",
+   "sha": "e7626baf50a784de"
   },
-  "pt.S": {
-   "bytes": 17394,
-   "path": "art/cosmetics/portraits/pt.S.webp",
-   "sha": "b10037085d9db6b4"
+  "pt.Y.rift": {
+   "bytes": 16846,
+   "path": "art/cosmetics/portraits/pt.Y.rift.webp",
+   "sha": "19ddd8075e40f523"
   },
-  "pt.Z": {
-   "bytes": 13788,
-   "path": "art/cosmetics/portraits/pt.Z.webp",
-   "sha": "dba6d2615fc990e0"
+  "pt.Z.inferno": {
+   "bytes": 13698,
+   "path": "art/cosmetics/portraits/pt.Z.inferno.webp",
+   "sha": "65f8c1fd588f2a8e"
   },
-  "pt.aa": {
-   "bytes": 16266,
-   "path": "art/cosmetics/portraits/pt.aa.webp",
-   "sha": "5c169178c4d7b5b4"
+  "pt.aa.ancients": {
+   "bytes": 17148,
+   "path": "art/cosmetics/portraits/pt.aa.ancients.webp",
+   "sha": "9718d4bc86cada10"
   },
-  "pt.ab": {
-   "bytes": 15072,
-   "path": "art/cosmetics/portraits/pt.ab.webp",
-   "sha": "4dd9e637cdf4828e"
+  "pt.ab.celestial": {
+   "bytes": 16538,
+   "path": "art/cosmetics/portraits/pt.ab.celestial.webp",
+   "sha": "b99f4d607b9f0d39"
   },
-  "pt.ag": {
-   "bytes": 15672,
-   "path": "art/cosmetics/portraits/pt.ag.webp",
-   "sha": "67bef2f5d351376b"
+  "pt.ag.aether": {
+   "bytes": 17860,
+   "path": "art/cosmetics/portraits/pt.ag.aether.webp",
+   "sha": "f9b62df77525a46b"
   },
-  "pt.b": {
-   "bytes": 9578,
-   "path": "art/cosmetics/portraits/pt.b.webp",
-   "sha": "800fa66b7907c3e3"
+  "pt.ag.gilded": {
+   "bytes": 17772,
+   "path": "art/cosmetics/portraits/pt.ag.gilded.webp",
+   "sha": "3243dd04588e63a6"
   },
-  "pt.r": {
-   "bytes": 9534,
-   "path": "art/cosmetics/portraits/pt.r.webp",
-   "sha": "d1deca16e62d3c1c"
+  "pt.ah.celestial": {
+   "bytes": 11228,
+   "path": "art/cosmetics/portraits/pt.ah.celestial.webp",
+   "sha": "d3292a348134c907"
   },
-  "pt.s": {
-   "bytes": 7430,
-   "path": "art/cosmetics/portraits/pt.s.webp",
-   "sha": "8a42d4272572010b"
+  "pt.ai.verdant": {
+   "bytes": 15758,
+   "path": "art/cosmetics/portraits/pt.ai.verdant.webp",
+   "sha": "f0e15827e00a44a9"
+  },
+  "pt.aj.aether": {
+   "bytes": 18270,
+   "path": "art/cosmetics/portraits/pt.aj.aether.webp",
+   "sha": "6b7ca7a6f2d8471e"
   },
   "pt.s.astral": {
-   "bytes": 11780,
+   "bytes": 11036,
    "path": "art/cosmetics/portraits/pt.s.astral.webp",
-   "sha": "26eb726ebbeac3c7"
+   "sha": "ecb6375502e872c2"
   },
   "pt.s.emerald": {
-   "bytes": 14306,
+   "bytes": 15664,
    "path": "art/cosmetics/portraits/pt.s.emerald.webp",
-   "sha": "63f96d50d166fa47"
+   "sha": "3b95434faf06e18a"
   },
   "pt.s.frozen": {
-   "bytes": 17108,
+   "bytes": 18070,
    "path": "art/cosmetics/portraits/pt.s.frozen.webp",
-   "sha": "7856c098b9540244"
+   "sha": "576ff71dd1bc491c"
   },
   "pt.s.hollow": {
-   "bytes": 14338,
+   "bytes": 16516,
    "path": "art/cosmetics/portraits/pt.s.hollow.webp",
-   "sha": "a74a8bd67b9e2fba"
+   "sha": "b27c0ba1a9ca7e22"
   },
   "pt.s.inferno": {
-   "bytes": 13598,
+   "bytes": 14516,
    "path": "art/cosmetics/portraits/pt.s.inferno.webp",
-   "sha": "a9ab1ce93414d166"
+   "sha": "022d9cc160632db5"
   },
   "pt.s.storm": {
-   "bytes": 14552,
+   "bytes": 15174,
    "path": "art/cosmetics/portraits/pt.s.storm.webp",
-   "sha": "1c7ef17ea5807e4e"
-  },
-  "pt.v": {
-   "bytes": 10036,
-   "path": "art/cosmetics/portraits/pt.v.webp",
-   "sha": "8f240f1ee6f4332a"
+   "sha": "610f11f458ffc714"
   }
  },
  "counts": {

@@ -7,7 +7,7 @@ let c=cn.getContext('2d',{alpha:false});c.imageSmoothingEnabled=false;
 // A pre-rendered world removes 56 expensive texture sampling operations PER FRAME.
 const floorLayer=document.createElement('canvas');floorLayer.width=W;floorLayer.height=H;
 const floorCtx=floorLayer.getContext('2d');floorCtx.imageSmoothingEnabled=false;
-let floorValid=false,lastArenaId='';
+let floorValid=false,lastArenaId='',lastThemeKey='';
 let game=null,seat=0,selected=null,selectedCard=-1,focusedTile=null,tributes=[],frames=0,last=0;
 // Logical positions are snapshotted BEFORE state changes reach the renderer.
 // That allows client-side walk motion without delaying multiplayer-authoritative moves.
@@ -15,6 +15,7 @@ const lastPositions=new Map(),movements=new Map(),healthTweens=new Map();
 const cache=new Map(),particles=Array.from({length:56},(_,i)=>({x:(i*479+71)%W,y:(i*337+161)%H,phase:i*2.12,speed:0.13+(i%5)*.075}));
 // Art assets are committed binary image files, not runtime-generated mockups.
 const scenic=new Image(),groundTexture=new Image(),monsterAtlas=new Image();
+const scenicDefault=scenic;
 scenic.onload=()=>{floorValid=false};
 groundTexture.onload=()=>{floorValid=false};
 scenic.src='./art/rift-valley-background.jpg';groundTexture.src='./art/terrain-natural.jpg';monsterAtlas.src='./art/units-feet.png';
@@ -261,6 +262,9 @@ function background(){
  // board. The former scene doubled one panorama at different scales, then
  // layered fake islands/waterfalls over it: those mismatched seams are gone.
  c.fillStyle='#152a43';c.fillRect(0,0,W,H);
+ // v5.0 cosmetic backdrop (appearance only; tiles, terrain and units are drawn separately).
+ const themed=window.DominionCosmetics?.battlefieldImage?.()||null;
+ const scenic=themed||scenicDefault;
  if(scenic.complete&&scenic.naturalWidth&&scenic.naturalHeight){
   // Center-cover without stretching the source. A slight upward framing keeps
   // the cathedral sky and side islands visible alongside the battlefield.
@@ -999,6 +1003,9 @@ function drawTacticalMarkers(t){
 }
 
 function drawCachedWorld(){
+ // v5.0: a cosmetic battlefield theme replaces only the backdrop painting.
+ const themeKey=window.DominionCosmetics?.battlefieldKey?.()||'';
+ if(themeKey!==lastThemeKey){lastThemeKey=themeKey;floorValid=false}
  if(!floorValid){
   const context=c;
   try{
@@ -1216,7 +1223,11 @@ window.AetherScene={sync(s,my,choice){
   healthTweens.set(h.unit.id,{from:h.from,to:h.unit.hp,start,duration:290});
  }
  game=s;seat=my;selected=choice?.unit;selectedCard=choice?.card;focusedTile=choice?.focus||null;tributes=choice?.tributes||[];
-},activeWalks:()=>movements.size,activeCombat:()=>activeFx.length,pickTile:resolveTileAt,
+},tileScreen(x,y){
+  // v5.0: screen position of a displayed tile centre, for cosmetic effects only.
+  const p=center(x,y),r=cn.getBoundingClientRect();if(!r.width)return null;
+  return{x:r.left+p[0]*r.width/W,y:r.top+p[1]*r.height/H};
+ },activeWalks:()=>movements.size,activeCombat:()=>activeFx.length,pickTile:resolveTileAt,
  motionSample:(k,walking=false,stepPhase=0)=>animatedCharacterPose({id:19,k,fly:k==='f'||k==='d'||k==='l'},performance.now(),walking,stepPhase),
  frameAtlasInfo:()=>({ready:rasterFrames.complete&&rasterFrames.naturalWidth===2112&&rasterFrames.naturalHeight===1440,
   width:rasterFrames.naturalWidth,height:rasterFrames.naturalHeight,keys:Object.keys(animationRows),

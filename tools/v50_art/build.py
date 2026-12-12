@@ -33,9 +33,10 @@ def render(it):
     elif c == 'cardart':
         save(compose.card_art(a['card'], a['theme'], a['comp'], s), full, 90)
     elif c == 'battlefield':
-        img = scenes.scene(a['theme'], 720, 1100, s, horizon=.36, detail=1.0)
+        import regrade
+        img = regrade.themed_source('rift-valley-background.jpg', a['theme'])
         save(img, full, 86)
-        thumb = cv2.resize(to_u8(img[60:540]), (240, 160), interpolation=cv2.INTER_AREA)
+        thumb = cv2.resize(to_u8(img[40:452]), (240, 160), interpolation=cv2.INTER_AREA)
         tp = full.replace('.jpg', '-thumb.jpg'); save(thumb, tp, 88); extra['thumb'] = p.replace('.jpg', '-thumb.jpg')
     elif c == 'portrait':
         save(compose.portrait(a['card'], a['theme'], s), full, 90)

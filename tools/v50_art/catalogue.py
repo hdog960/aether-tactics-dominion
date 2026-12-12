@@ -63,10 +63,10 @@ ART = [
  ('Q', 'sunken', 'full', 'Abyssal Oracle', 'pass'), ('T', 'storm', 'full', 'Stormlord Artificer', 'pass'),
  ('Y', 'hollow', 'full', 'Hollow Bellkeeper', 'pass'), ('S', 'forgotten', 'full', 'Forgotten Warden', 'pass'),
  ('ag', 'gilded', 'full', 'Gilded Lanternist', 'pass'), ('ah', 'astral', 'full', 'Astral Kestrel', 'pass'),
- ('v', 'royal', 'full', 'Royal Vanguard', 'founder'), ('r', 'royal', 'full', 'Royal Ranger', 'founder'), ('b', 'royal', 'full', 'Royal Bulwark', 'founder'),
- ('s', 'rift', 'full', 'Riftborn Stalker', 3.99), ('f', 'astral', 'full', 'Starsea Manta', 3.99), ('g', 'inferno', 'full', 'Magma Colossus', 3.99),
- ('M', 'storm', 'full', 'Galewing Cartographer', 2.99), ('N', 'verdant', 'full', 'Ancient Grove Bastion', 2.99), ('O', 'frozen', 'full', 'Frostforged Duelist', 2.99),
- ('P', 'rift', 'full', 'Voidlantern Siphon', 2.99),
+ ('Q', 'royal', 'full', 'Royal Oracle', 'founder'), ('T', 'royal', 'full', 'Royal Artificer', 'founder'), ('ab', 'royal', 'full', 'Royal Herald', 'founder'),
+ ('aa', 'verdant', 'close', 'Grovewild Oathmoss', 2.99), ('ai', 'rift', 'close', 'Riftbloom Hollowroot', 2.99), ('R', 'frozen', 'close', 'Frostfang Harrier', 2.99),
+ ('S', 'hollow', 'close', 'Hollowthorn Warden', 2.99), ('aj', 'gilded', 'wide', 'Goldshard Sentinel', 3.99), ('Z', 'astral', 'wide', 'Starmaw Prowler', 3.99),
+ ('Y', 'forgotten', 'wide', 'Forgotten Bellkeeper', 3.99),
  ('aj', 'astral', 'close', 'Starshard Sentinel', 1.99), ('Z', 'inferno', 'close', 'Infernal Cinderjaw', 1.99), ('Q', 'celestial', 'close', 'Dawnglass Oracle', 1.99),
  ('Y', 'crimson', 'close', 'Crimson Bellkeeper', 1.99), ('ah', 'storm', 'close', 'Thunderwing Kestrel', 1.99), ('ag', 'aether', 'close', 'Aurora Lanternist', 1.99),
  ('T', 'gilded', 'close', 'Goldwright Artificer', 1.99), ('ab', 'sunken', 'close', 'Tidecrown Herald', 1.99),
@@ -89,17 +89,17 @@ for bid, th, nm, price in [('celestial', 'celestial', 'Celestial Citadel', 5.99)
     add(**k)
 
 # ---------------------------------------------------------------- commander portraits (20)
-PORTRAITS = [('v', 'verdant', 'Aeth Vanguard', {'default': True}), ('r', 'emerald', 'Dawn Ranger', {'level': 3}), ('b', 'celestial', 'Prism Bulwark', {'level': 6}),
-             ('s', 'rift', 'Rift Stalker', {'level': 10}), ('O', 'forgotten', 'Cragsunder Duelist', {'region': 'frost'}), ('M', 'storm', 'Zephyr Cartographer', {'region': 'verdant'}),
-             ('Q', 'sunken', 'Tideglass Oracle', {'region': 'ember'}), ('ag', 'aether', 'Aether Lanternist', {'region': 'rift'})]
+PORTRAITS = [('ag', 'aether', 'Aether Lanternist', {'default': True}), ('Q', 'sunken', 'Tideglass Oracle', {'level': 3}), ('ab', 'celestial', 'Tidebreak Herald', {'level': 6}),
+             ('T', 'verdant', 'Stormvault Artificer', {'level': 10}), ('aj', 'aether', 'Rimeshard Sentinel', {'region': 'frost'}), ('ai', 'verdant', 'Hollowroot Collector', {'region': 'verdant'}),
+             ('R', 'ancients', 'Ashen Harrier', {'region': 'ember'}), ('Y', 'rift', 'Gloam Bellkeeper', {'region': 'rift'})]
 for card, th, nm, un in PORTRAITS:
-    add(id=f'pt.{card}', cat='portrait', name=nm, free=True, unlock=un, art=dict(card=card, theme=th))
+    add(id=f'pt.{card}.{th}', cat='portrait', name=nm, free=True, unlock=un, art=dict(card=card, theme=th))
 for card, th, nm in [('T', 'storm', 'Stormlord Artificer'), ('Y', 'hollow', 'Hollow Bellkeeper'), ('aj', 'frozen', 'Rimeshard Sovereign'),
                      ('ai', 'emerald', 'Hollowroot Rebel'), ('R', 'inferno', 'Phoenix Harrier'), ('ah', 'astral', 'Vesper of the Stars')]:
     add(id=f'pt.s.{th}', cat='portrait', name=nm, pass_=th, season=th, art=dict(card=card, theme=th))
-for card, th, nm in [('Z', 'inferno', 'Cinderjaw Prowler'), ('aa', 'ancients', 'Oathmoss Devourer'), ('ab', 'celestial', 'Tidebreak Herald'),
-                     ('S', 'hollow', 'Gravebloom Warden'), ('N', 'verdant', 'Verdant Bastion'), ('P', 'rift', 'Umbral Siphon')]:
-    add(id=f'pt.{card}', cat='portrait', name=nm, product=f'pt.{card}', price=1.99, art=dict(card=card, theme=th))
+for card, th, nm in [('Z', 'inferno', 'Cinderjaw Prowler'), ('aa', 'ancients', 'Oathmoss Devourer'), ('S', 'forgotten', 'Gravebloom Warden'),
+                     ('ah', 'celestial', 'Vesper Kestrel'), ('ag', 'gilded', 'Gilded Lanternist'), ('Q', 'royal', 'Royal Oracle')]:
+    add(id=f'pt.{card}.{th}', cat='portrait', name=nm, product=f'pt.{card}.{th}', price=1.99, art=dict(card=card, theme=th))
 
 # ---------------------------------------------------------------- profile frames (24)
 add(id='fr.plain', cat='frame', name='Initiate\'s Ring', free=True, unlock={'default': True}, art=dict(metal='bronze', motif='plain', gem='#9ab'))
@@ -156,9 +156,9 @@ for m, th, nm, *_r in SEASONS:
     grants = [it['id'] for it in items if it.get('pass_') == th]
     PRODUCTS.append(dict(id=PREFIX + f'pass.{th}', type='non-consumable', grants=grants, price=4.99, name=f'{nm} — Premium Chronicle', kind='pass', season=th))
 BUNDLES = [
- ('bundle.twilight', 'Twilight Collection', ['cb.moonlit', 'bf.hollow', 'fx.shadowwisp', 'pt.S'], 7.99),
+ ('bundle.twilight', 'Twilight Collection', ['cb.moonlit', 'bf.hollow', 'fx.shadowwisp', 'pt.S.forgotten'], 7.99),
  ('bundle.prismatic', 'Prismatic Collection', ['cb.prism', 'fx.crystalshatter', 'fx.arcanesigil', 'bf.celestial'], 8.99),
- ('bundle.wildheart', 'Wildheart Collection', ['cb.thorn', 'fx.verdantbloom', 'bf.emerald', 'art.N.verdant'], 8.99),
+ ('bundle.wildheart', 'Wildheart Collection', ['cb.thorn', 'fx.verdantbloom', 'bf.emerald', 'art.aa.verdant'], 8.99),
 ]
 for bid, nm, grants, price in BUNDLES:
     PRODUCTS.append(dict(id=PREFIX + bid, type='non-consumable', grants=grants, price=price, name=nm, kind='bundle'))
