@@ -12,6 +12,7 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
       - uses: actions/setup-node@v4
         with: {node-version: '22'}
       - name: Bundle
@@ -25,9 +26,11 @@ jobs:
           cd $GITHUB_WORKSPACE/out && sha256sum * > SHA256SUMS && ls -la && cat SHA256SUMS
       - name: Commit bundle to vendor/
         run: |
+          git fetch origin "$GITHUB_REF_NAME"
+          git checkout -B "$GITHUB_REF_NAME" "origin/$GITHUB_REF_NAME"
           mkdir -p vendor && cp out/* vendor/
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add vendor
           git diff --cached --quiet && echo "unchanged" || git commit -m "CI: vendor trystero 0.26.0 ES module bundle (D-001) [skip ci]"
-          git push
+          git push origin "$GITHUB_REF_NAME"
