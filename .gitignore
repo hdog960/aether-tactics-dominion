@@ -3,3 +3,8 @@ node_modules
 art/v4*-*px.png
 art/v4*-*.png.tmp
 __pycache__/
+
+# native build outputs (regenerated from native/ by tools/ios/prepare.sh)
+/www/
+/ios/
+/package-lock.json

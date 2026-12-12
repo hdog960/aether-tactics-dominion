@@ -23,7 +23,9 @@ const REWARDS={
 };
 const CHEST_CARDS=['v','r','b','s','a','f','c','j','p','k','e','h','o','y','z','B'];
 const listeners=new Set();const emit=()=>{for(const f of listeners){try{f()}catch(e){}}};
-const plugin=()=>{try{return window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform()&&window.Capacitor.Plugins&&window.Capacitor.Plugins.DominionAds||null}catch(e){return null}};
+const plugin=()=>{try{const C=window.Capacitor;if(!C||!C.isNativePlatform||!C.isNativePlatform())return null;
+ if(C.isPluginAvailable&&!C.isPluginAvailable('DominionAds'))return null;
+ return(C.Plugins&&C.Plugins.DominionAds)||(C.registerPlugin?C.registerPlugin('DominionAds'):null)}catch(e){return null}};
 const mockAllowed=()=>window.__qaIsolatedStorage===true&&window.DOMINION_ADS_MOCK===true&&/qa-v39\.html$/.test(location.pathname);
 let mode=plugin()?'native':mockAllowed()?'mock':'unavailable';
 let lastVictory=null,showing=false,loaded=false,lastError=null;

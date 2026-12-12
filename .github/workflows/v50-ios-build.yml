@@ -1,0 +1,82 @@
+name: Dominion v5.0 iOS build (unsigned)
+# Generates the Capacitor iOS project from native/ sources, builds it for the Simulator
+# and as an unsigned Release device build, launches it in the Simulator, and commits the
+# evidence (versions, results, screenshot) to qa-evidence/ios/. No signing, no upload,
+# no Apple account involved. Free on GitHub-hosted macOS runners for public repos.
+on:
+  push:
+    branches: ['release/**']
+    paths: ['native/**','tools/ios/**','tools/v50_build_www.mjs','package.json','capacitor.config.json','.github/workflows/v50-ios-build.yml']
+  workflow_dispatch:
+permissions: {contents: write}
+concurrency: {group: 'ios-${{ github.ref }}', cancel-in-progress: true}
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Toolchain
+        run: |
+          mkdir -p qa-evidence/ios
+          { echo "# iOS build evidence"; echo; echo "- Run: ${{ github.run_id }} (#${{ github.run_number }}) on commit ${GITHUB_SHA::7}"; echo "- Date (UTC): $(date -u +%FT%TZ)";
+            echo "- $(xcodebuild -version | tr '\n' ' ')"; echo "- macOS $(sw_vers -productVersion)"; echo "- CocoaPods $(pod --version)"; echo "- Node $(node -v)"; } > qa-evidence/ios/BUILD_RESULT.md
+      - name: Install Capacitor
+        run: |
+          npm install --no-audit --no-fund
+          echo "- Capacitor: $(npm ls @capacitor/core @capacitor/ios @capacitor/cli --depth=0 | tail -n +2 | tr '\n' ' ')" >> qa-evidence/ios/BUILD_RESULT.md
+      - name: Generate and prepare the iOS project
+        run: |
+          node tools/v50_build_www.mjs www
+          npx cap add ios
+          npx cap sync ios
+          BUILD_NUMBER=${{ github.run_number }} bash tools/ios/prepare.sh
+          echo "- Google Mobile Ads: $(grep -A1 'Google-Mobile-Ads-SDK (' ios/App/Podfile.lock | head -1 | tr -d ' ')" >> qa-evidence/ios/BUILD_RESULT.md
+      - name: Build for Simulator (Debug, unsigned)
+        run: |
+          set -o pipefail
+          xcodebuild -workspace ios/App/App.xcworkspace -scheme App -configuration Debug -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath build/sim CODE_SIGNING_ALLOWED=NO build > /tmp/sim.log 2>&1 \
+            && echo "- Simulator Debug build: **PASS**" >> qa-evidence/ios/BUILD_RESULT.md \
+            || { echo "- Simulator Debug build: **FAIL**" >> qa-evidence/ios/BUILD_RESULT.md; grep -E "error:|warning: .*Dominion" /tmp/sim.log | head -60 > qa-evidence/ios/sim-errors.txt; tail -80 /tmp/sim.log >> qa-evidence/ios/sim-errors.txt; exit 1; }
+          grep -E "warning:" /tmp/sim.log | grep -E "Dominion|MainViewController" | head -40 > qa-evidence/ios/app-warnings.txt || true
+      - name: Build Release for device (unsigned)
+        run: |
+          set -o pipefail
+          xcodebuild -workspace ios/App/App.xcworkspace -scheme App -configuration Release -sdk iphoneos \
+            -destination 'generic/platform=iOS' -derivedDataPath build/dev CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build > /tmp/dev.log 2>&1 \
+            && echo "- Release device build (unsigned): **PASS**" >> qa-evidence/ios/BUILD_RESULT.md \
+            || { echo "- Release device build (unsigned): **FAIL**" >> qa-evidence/ios/BUILD_RESULT.md; grep -E "error:" /tmp/dev.log | head -60 > qa-evidence/ios/dev-errors.txt; tail -60 /tmp/dev.log >> qa-evidence/ios/dev-errors.txt; exit 1; }
+          APPD=$(find build/dev -name 'App.app' -path '*iphoneos*' | head -1)
+          echo "- Release app bundle size: $(du -sh "$APPD" | cut -f1)" >> qa-evidence/ios/BUILD_RESULT.md
+          test -f "$APPD/PrivacyInfo.xcprivacy" && echo "- PrivacyInfo.xcprivacy bundled: yes" >> qa-evidence/ios/BUILD_RESULT.md
+          test -f "$APPD/public/index.html" && echo "- Game bundled locally (public/index.html): yes, $(find "$APPD/public" -type f | wc -l | tr -d ' ') files" >> qa-evidence/ios/BUILD_RESULT.md
+      - name: Launch in the Simulator
+        run: |
+          DEV=$(xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];c=[(k,x) for k,v in d.items() if 'iOS' in k for x in v if x['name'].startswith('iPhone')];k,x=sorted(c,key=lambda t:t[0])[-1];print(x['udid'])")
+          NAME=$(xcrun simctl list devices | grep "$DEV" | sed 's/ (.*//' | xargs)
+          xcrun simctl boot "$DEV" || true
+          xcrun simctl bootstatus "$DEV" -b
+          APPS=$(find build/sim -name 'App.app' -path '*iphonesimulator*' | head -1)
+          xcrun simctl install "$DEV" "$APPS"
+          xcrun simctl launch "$DEV" com.hdog960.aetherdominion
+          sleep 30
+          xcrun simctl io "$DEV" screenshot qa-evidence/ios/simulator-home.png
+          xcrun simctl spawn "$DEV" log show --last 2m --style compact --predicate 'process == "App"' 2>/dev/null | grep -iE "error|exception|capacitor|dominion|⚡️" | tail -120 > qa-evidence/ios/simulator-log.txt || true
+          if xcrun simctl spawn "$DEV" launchctl list | grep -q aetherdominion; then RUN=running; else RUN="not running"; fi
+          echo "- Simulator launch on $NAME: app $RUN after 30 s; screenshot simulator-home.png" >> qa-evidence/ios/BUILD_RESULT.md
+          echo "- Not covered here (needs the creator): signing, TestFlight, App Store sandbox purchases, real ads, physical iPhones." >> qa-evidence/ios/BUILD_RESULT.md
+      - name: Commit evidence
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp -R qa-evidence/ios /tmp/ios-evidence
+          git fetch origin "$GITHUB_REF_NAME" && git checkout -B "$GITHUB_REF_NAME" "origin/$GITHUB_REF_NAME"
+          rm -rf qa-evidence/ios && mkdir -p qa-evidence && cp -R /tmp/ios-evidence qa-evidence/ios
+          git add qa-evidence/ios
+          git diff --cached --quiet || git commit -m "CI: iOS build evidence for ${GITHUB_SHA::7} [skip ci]"
+          git push origin "$GITHUB_REF_NAME"

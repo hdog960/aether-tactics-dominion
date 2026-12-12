@@ -1,0 +1,10 @@
+{
+  "appId": "com.hdog960.aetherdominion",
+  "appName": "Aether Tactics: Dominion",
+  "webDir": "www",
+  "ios": {
+    "contentInset": "never",
+    "scheme": "App",
+    "backgroundColor": "#06121b"
+  }
+}

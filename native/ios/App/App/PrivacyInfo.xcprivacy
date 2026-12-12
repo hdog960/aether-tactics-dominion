@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Dominion v5.0 app privacy manifest. The game's own code collects no personal data,
+     does not track, and uses no required-reason APIs. Third-party SDKs (Capacitor,
+     Google Mobile Ads) ship their own privacy manifests, which Xcode merges into the
+     privacy report. Keep this file in sync with PRIVACY_POLICY.md. -->
+<plist version="1.0">
+<dict>
+	<key>NSPrivacyTracking</key>
+	<false/>
+	<key>NSPrivacyTrackingDomains</key>
+	<array/>
+	<key>NSPrivacyCollectedDataTypes</key>
+	<array/>
+	<key>NSPrivacyAccessedAPITypes</key>
+	<array/>
+</dict>
+</plist>

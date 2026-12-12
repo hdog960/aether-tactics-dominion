@@ -1,0 +1,857 @@
+{
+  "identifier": "236DFB17-DOM5-0000-0000-11F6AD8EC52A",
+  "nonRenewingSubscriptions": [],
+  "products": [
+    {
+      "displayPrice": "1.99",
+      "familyShareable": false,
+      "internalID": "6750000000",
+      "localizations": [
+        {
+          "description": "Card back. Changes appearance only; no gameplay effect.",
+          "displayName": "Prismatic Ward",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.hdog960.aetherdominion.cb.prism",
+      "referenceName": "cardback Prismatic Ward",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "2.99",
+      "familyShareable": false,
+      "internalID": "6750000001",
+      "localizations": [
+        {
+          "description": "Card back. Changes appearance only; no gameplay effect.",
+          "displayName": "Moonlit Sanctum",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.hdog960.aetherdominion.cb.moonlit",
+      "referenceName": "cardback Moonlit Sanctum",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "1.99",
+      "familyShareable": false,
+      "internalID": "6750000002",
+      "localizations": [
+        {
+          "description": "Card back. Changes appearance only; no gameplay effect.",
+          "displayName": "Thornwreath",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.hdog960.aetherdominion.cb.thorn",
+      "referenceName": "cardback Thornwreath",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "0.99",
+      "familyShareable": false,
+      "internalID": "6750000003",
+      "localizations": [
+        {
+          "description": "Card back. Changes appearance only; no gameplay effect.",
+          "displayName": "Starforged Compass",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.hdog960.aetherdominion.cb.compass",
+      "referenceName": "cardback Starforged Compass",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "2.99",
+      "familyShareable": false,
+      "internalID": "6750000004",
+      "localizations": [
+        {
+          "description": "Card appearance. Changes appearance only; no gameplay e",
+          "displayName": "Grovewild Oathmoss",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.hdog960.aetherdominion.art.aa.verdant",
+      "referenceName": "cardart Grovewild Oathmoss",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "2.99",
+      "familyShareable": false,
+      "internalID": "6750000005",
+      "localizations": [
+        {
+          "description": "Card appearance. Changes appearance only; no gameplay e",
+          "displayName": "Riftbloom Hollowroot",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.hdog960.aetherdominion.art.ai.rift",
+      "referenceName": "cardart Riftbloom Hollowroot",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "2.99",
+      "familyShareable": false,
+      "internalID": "6750000006",
+      "localizations": [
+        {
+          "description": "Card appearance. Changes appearance only; no gameplay e",
+          "displayName": "Frostfang Harrier",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.hdog960.aetherdominion.art.R.frozen",
+      "referenceName": "cardart Frostfang Harrier",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "2.99",
+      "familyShareable": false,
+      "internalID": "6750000007",
+      "localizations": [
+        {
+          "description": "Card appearance. Changes appearance only; no gameplay e",
+          "displayName": "Hollowthorn Warden",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.hdog960.aetherdominion.art.S.hollow",
+      "referenceName": "cardart Hollowthorn Warden",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "3.99",
+      "familyShareable": false,
+      "internalID": "6750000008",
+      "localizations": [
+        {
+          "description": "Card appearance. Changes appearance only; no gameplay e",
+          "displayName": "Goldshard Sentinel",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.hdog960.aetherdominion.art.aj.gilded",
+      "referenceName": "cardart Goldshard Sentinel",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "3.99",
+      "familyShareable": false,
+      "internalID": "6750000009",
+      "localizations": [
+        {
+          "description": "Card appearance. Changes appearance only; no gameplay e",
+          "displayName": "Starmaw Prowler",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.hdog960.aetherdominion.art.Z.astral",
+      "referenceName": "cardart Starmaw Prowler",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "3.99",
+      "familyShareable": false,
+      "internalID": "6750000010",
+      "localizations": [
+        {
+          "description": "Card appearance. Changes appearance only; no gameplay e",
+          "displayName": "Forgotten Bellkeeper",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.hdog960.aetherdominion.art.Y.forgotten",
+      "referenceName": "cardart Forgotten Bellkeeper",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "1.99",
+      "familyShareable": false,
+      "internalID": "6750000011",
+      "localizations": [
+        {
+          "description": "Card appearance. Changes appearance only; no gameplay e",
+          "displayName": "Starshard Sentinel",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.hdog960.aetherdominion.art.aj.astral",
+      "referenceName": "cardart Starshard Sentinel",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "1.99",
+      "familyShareable": false,
+      "internalID": "6750000012",
+      "localizations": [
+        {
+          "description": "Card appearance. Changes appearance only; no gameplay e",
+          "displayName": "Infernal Cinderjaw",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.hdog960.aetherdominion.art.Z.inferno",
+      "referenceName": "cardart Infernal Cinderjaw",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "1.99",
+      "familyShareable": false,
+      "internalID": "6750000013",
+      "localizations": [
+        {
+          "description": "Card appearance. Changes appearance only; no gameplay e",
+          "displayName": "Dawnglass Oracle",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.hdog960.aetherdominion.art.Q.celestial",
+      "referenceName": "cardart Dawnglass Oracle",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "1.99",
+      "familyShareable": false,
+      "internalID": "6750000014",
+      "localizations": [
+        {
+          "description": "Card appearance. Changes appearance only; no gameplay e",
+          "displayName": "Crimson Bellkeeper",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.hdog960.aetherdominion.art.Y.crimson",
+      "referenceName": "cardart Crimson Bellkeeper",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "1.99",
+      "familyShareable": false,
+      "internalID": "6750000015",
+      "localizations": [
+        {
+          "description": "Card appearance. Changes appearance only; no gameplay e",
+          "displayName": "Thunderwing Kestrel",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.hdog960.aetherdominion.art.ah.storm",
+      "referenceName": "cardart Thunderwing Kestrel",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "1.99",
+      "familyShareable": false,
+      "internalID": "6750000016",
+      "localizations": [
+        {
+          "description": "Card appearance. Changes appearance only; no gameplay e",
+          "displayName": "Aurora Lanternist",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.hdog960.aetherdominion.art.ag.aether",
+      "referenceName": "cardart Aurora Lanternist",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "1.99",
+      "familyShareable": false,
+      "internalID": "6750000017",
+      "localizations": [
+        {
+          "description": "Card appearance. Changes appearance only; no gameplay e",
+          "displayName": "Goldwright Artificer",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.hdog960.aetherdominion.art.T.gilded",
+      "referenceName": "cardart Goldwright Artificer",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "1.99",
+      "familyShareable": false,
+      "internalID": "6750000018",
+      "localizations": [
+        {
+          "description": "Card appearance. Changes appearance only; no gameplay e",
+          "displayName": "Tidecrown Herald",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.hdog960.aetherdominion.art.ab.sunken",
+      "referenceName": "cardart Tidecrown Herald",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "5.99",
+      "familyShareable": false,
+      "internalID": "6750000019",
+      "localizations": [
+        {
+          "description": "Battlefield theme. Changes appearance only; no gameplay",
+          "displayName": "Celestial Citadel",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.hdog960.aetherdominion.bf.celestial",
+      "referenceName": "battlefield Celestial Citadel",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "4.99",
+      "familyShareable": false,
+      "internalID": "6750000020",
+      "localizations": [
+        {
+          "description": "Battlefield theme. Changes appearance only; no gameplay",
+          "displayName": "Frozen Bastion",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.hdog960.aetherdominion.bf.frozen",
+      "referenceName": "battlefield Frozen Bastion",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "4.99",
+      "familyShareable": false,
+      "internalID": "6750000021",
+      "localizations": [
+        {
+          "description": "Battlefield theme. Changes appearance only; no gameplay",
+          "displayName": "Emerald Sanctuary",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.hdog960.aetherdominion.bf.emerald",
+      "referenceName": "battlefield Emerald Sanctuary",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "4.99",
+      "familyShareable": false,
+      "internalID": "6750000022",
+      "localizations": [
+        {
+          "description": "Battlefield theme. Changes appearance only; no gameplay",
+          "displayName": "Ashen Wastes",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.hdog960.aetherdominion.bf.ashen",
+      "referenceName": "battlefield Ashen Wastes",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "4.99",
+      "familyShareable": false,
+      "internalID": "6750000023",
+      "localizations": [
+        {
+          "description": "Battlefield theme. Changes appearance only; no gameplay",
+          "displayName": "Sunken Kingdom",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.hdog960.aetherdominion.bf.sunken",
+      "referenceName": "battlefield Sunken Kingdom",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "4.99",
+      "familyShareable": false,
+      "internalID": "6750000024",
+      "localizations": [
+        {
+          "description": "Battlefield theme. Changes appearance only; no gameplay",
+          "displayName": "Hollow Realm",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.hdog960.aetherdominion.bf.hollow",
+      "referenceName": "battlefield Hollow Realm",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "6.99",
+      "familyShareable": false,
+      "internalID": "6750000025",
+      "localizations": [
+        {
+          "description": "Battlefield theme. Changes appearance only; no gameplay",
+          "displayName": "Astral Frontier",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.hdog960.aetherdominion.bf.astral",
+      "referenceName": "battlefield Astral Frontier",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "1.99",
+      "familyShareable": false,
+      "internalID": "6750000026",
+      "localizations": [
+        {
+          "description": "Commander portrait. Changes appearance only; no gamepla",
+          "displayName": "Cinderjaw Prowler",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.hdog960.aetherdominion.pt.Z.inferno",
+      "referenceName": "portrait Cinderjaw Prowler",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "1.99",
+      "familyShareable": false,
+      "internalID": "6750000027",
+      "localizations": [
+        {
+          "description": "Commander portrait. Changes appearance only; no gamepla",
+          "displayName": "Oathmoss Devourer",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.hdog960.aetherdominion.pt.aa.ancients",
+      "referenceName": "portrait Oathmoss Devourer",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "1.99",
+      "familyShareable": false,
+      "internalID": "6750000028",
+      "localizations": [
+        {
+          "description": "Commander portrait. Changes appearance only; no gamepla",
+          "displayName": "Gravebloom Warden",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.hdog960.aetherdominion.pt.S.forgotten",
+      "referenceName": "portrait Gravebloom Warden",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "1.99",
+      "familyShareable": false,
+      "internalID": "6750000029",
+      "localizations": [
+        {
+          "description": "Commander portrait. Changes appearance only; no gamepla",
+          "displayName": "Vesper Kestrel",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.hdog960.aetherdominion.pt.ah.celestial",
+      "referenceName": "portrait Vesper Kestrel",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "1.99",
+      "familyShareable": false,
+      "internalID": "6750000030",
+      "localizations": [
+        {
+          "description": "Commander portrait. Changes appearance only; no gamepla",
+          "displayName": "Gilded Lanternist",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.hdog960.aetherdominion.pt.ag.gilded",
+      "referenceName": "portrait Gilded Lanternist",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "1.99",
+      "familyShareable": false,
+      "internalID": "6750000031",
+      "localizations": [
+        {
+          "description": "Commander portrait. Changes appearance only; no gamepla",
+          "displayName": "Royal Oracle",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.hdog960.aetherdominion.pt.Q.royal",
+      "referenceName": "portrait Royal Oracle",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "1.99",
+      "familyShareable": false,
+      "internalID": "6750000032",
+      "localizations": [
+        {
+          "description": "Profile frame. Changes appearance only; no gameplay eff",
+          "displayName": "Dragonscale Ring",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.hdog960.aetherdominion.fr.dragonscale",
+      "referenceName": "frame Dragonscale Ring",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "1.99",
+      "familyShareable": false,
+      "internalID": "6750000033",
+      "localizations": [
+        {
+          "description": "Profile frame. Changes appearance only; no gameplay eff",
+          "displayName": "Thorncrown",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.hdog960.aetherdominion.fr.thorncrown",
+      "referenceName": "frame Thorncrown",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "2.99",
+      "familyShareable": false,
+      "internalID": "6750000034",
+      "localizations": [
+        {
+          "description": "Profile frame. Changes appearance only; no gameplay eff",
+          "displayName": "Seraph Wings",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.hdog960.aetherdominion.fr.wings",
+      "referenceName": "frame Seraph Wings",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "1.99",
+      "familyShareable": false,
+      "internalID": "6750000035",
+      "localizations": [
+        {
+          "description": "Combat effect. Changes appearance only; no gameplay eff",
+          "displayName": "Verdant Bloom Summon",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.hdog960.aetherdominion.fx.verdantbloom",
+      "referenceName": "effect Verdant Bloom Summon",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "1.99",
+      "familyShareable": false,
+      "internalID": "6750000036",
+      "localizations": [
+        {
+          "description": "Combat effect. Changes appearance only; no gameplay eff",
+          "displayName": "Shadow Wisp Defeat",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.hdog960.aetherdominion.fx.shadowwisp",
+      "referenceName": "effect Shadow Wisp Defeat",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "2.99",
+      "familyShareable": false,
+      "internalID": "6750000037",
+      "localizations": [
+        {
+          "description": "Combat effect. Changes appearance only; no gameplay eff",
+          "displayName": "Crystal Shatter Defeat",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.hdog960.aetherdominion.fx.crystalshatter",
+      "referenceName": "effect Crystal Shatter Defeat",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "2.99",
+      "familyShareable": false,
+      "internalID": "6750000038",
+      "localizations": [
+        {
+          "description": "Combat effect. Changes appearance only; no gameplay eff",
+          "displayName": "Arcane Sigil Spell",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.hdog960.aetherdominion.fx.arcanesigil",
+      "referenceName": "effect Arcane Sigil Spell",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "3.99",
+      "familyShareable": false,
+      "internalID": "6750000039",
+      "localizations": [
+        {
+          "description": "Combat effect. Changes appearance only; no gameplay eff",
+          "displayName": "Golden Fireworks Victory",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.hdog960.aetherdominion.fx.goldfireworks",
+      "referenceName": "effect Golden Fireworks Victory",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "9.99",
+      "familyShareable": false,
+      "internalID": "6750000040",
+      "localizations": [
+        {
+          "description": "Founder title, golden animated card back, three card ap",
+          "displayName": "Founder's Collection",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.hdog960.aetherdominion.founders",
+      "referenceName": "founder Founder's Collection",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "4.99",
+      "familyShareable": false,
+      "internalID": "6750000041",
+      "localizations": [
+        {
+          "description": "Unlocks the premium reward track of The Frozen Dominion",
+          "displayName": "The Frozen Dominion Premium",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.hdog960.aetherdominion.pass.frozen",
+      "referenceName": "pass The Frozen Dominion — Premium Chronicle",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "4.99",
+      "familyShareable": false,
+      "internalID": "6750000042",
+      "localizations": [
+        {
+          "description": "Unlocks the premium reward track of The Crimson Covenan",
+          "displayName": "The Crimson Covenant Premium",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.hdog960.aetherdominion.pass.crimson",
+      "referenceName": "pass The Crimson Covenant — Premium Chronicle",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "4.99",
+      "familyShareable": false,
+      "internalID": "6750000043",
+      "localizations": [
+        {
+          "description": "Unlocks the premium reward track of Awakening of the An",
+          "displayName": "Awakening of the Ancients Pre…",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.hdog960.aetherdominion.pass.ancients",
+      "referenceName": "pass Awakening of the Ancients — Premium Chronicle",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "4.99",
+      "familyShareable": false,
+      "internalID": "6750000044",
+      "localizations": [
+        {
+          "description": "Unlocks the premium reward track of The Emerald Rebelli",
+          "displayName": "The Emerald Rebellion Premium",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.hdog960.aetherdominion.pass.emerald",
+      "referenceName": "pass The Emerald Rebellion — Premium Chronicle",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "4.99",
+      "familyShareable": false,
+      "internalID": "6750000045",
+      "localizations": [
+        {
+          "description": "Unlocks the premium reward track of War of the Celestia",
+          "displayName": "War of the Celestials Premium",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.hdog960.aetherdominion.pass.celestial",
+      "referenceName": "pass War of the Celestials — Premium Chronicle",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "4.99",
+      "familyShareable": false,
+      "internalID": "6750000046",
+      "localizations": [
+        {
+          "description": "Unlocks the premium reward track of The Eternal Inferno",
+          "displayName": "The Eternal Inferno Premium",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.hdog960.aetherdominion.pass.inferno",
+      "referenceName": "pass The Eternal Inferno — Premium Chronicle",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "4.99",
+      "familyShareable": false,
+      "internalID": "6750000047",
+      "localizations": [
+        {
+          "description": "Unlocks the premium reward track of The Sunken Kingdom ",
+          "displayName": "The Sunken Kingdom Premium",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.hdog960.aetherdominion.pass.sunken",
+      "referenceName": "pass The Sunken Kingdom — Premium Chronicle",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "4.99",
+      "familyShareable": false,
+      "internalID": "6750000048",
+      "localizations": [
+        {
+          "description": "Unlocks the premium reward track of Rise of the Stormlo",
+          "displayName": "Rise of the Stormlords Premium",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.hdog960.aetherdominion.pass.storm",
+      "referenceName": "pass Rise of the Stormlords — Premium Chronicle",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "4.99",
+      "familyShareable": false,
+      "internalID": "6750000049",
+      "localizations": [
+        {
+          "description": "Unlocks the premium reward track of The Hollow Crusade ",
+          "displayName": "The Hollow Crusade Premium",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.hdog960.aetherdominion.pass.hollow",
+      "referenceName": "pass The Hollow Crusade — Premium Chronicle",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "4.99",
+      "familyShareable": false,
+      "internalID": "6750000050",
+      "localizations": [
+        {
+          "description": "Unlocks the premium reward track of Reign of the Forgot",
+          "displayName": "Reign of the Forgotten Premium",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.hdog960.aetherdominion.pass.forgotten",
+      "referenceName": "pass Reign of the Forgotten — Premium Chronicle",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "4.99",
+      "familyShareable": false,
+      "internalID": "6750000051",
+      "localizations": [
+        {
+          "description": "Unlocks the premium reward track of The Gilded Empire f",
+          "displayName": "The Gilded Empire Premium",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.hdog960.aetherdominion.pass.gilded",
+      "referenceName": "pass The Gilded Empire — Premium Chronicle",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "4.99",
+      "familyShareable": false,
+      "internalID": "6750000052",
+      "localizations": [
+        {
+          "description": "Unlocks the premium reward track of The Astral Reckonin",
+          "displayName": "The Astral Reckoning Premium",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.hdog960.aetherdominion.pass.astral",
+      "referenceName": "pass The Astral Reckoning — Premium Chronicle",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "7.99",
+      "familyShareable": false,
+      "internalID": "6750000053",
+      "localizations": [
+        {
+          "description": "Includes: Moonlit Sanctum, Hollow Realm, Shadow Wisp De",
+          "displayName": "Twilight Collection",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.hdog960.aetherdominion.bundle.twilight",
+      "referenceName": "bundle Twilight Collection",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "8.99",
+      "familyShareable": false,
+      "internalID": "6750000054",
+      "localizations": [
+        {
+          "description": "Includes: Prismatic Ward, Crystal Shatter Defeat, Arcan",
+          "displayName": "Prismatic Collection",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.hdog960.aetherdominion.bundle.prismatic",
+      "referenceName": "bundle Prismatic Collection",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "8.99",
+      "familyShareable": false,
+      "internalID": "6750000055",
+      "localizations": [
+        {
+          "description": "Includes: Thornwreath, Verdant Bloom Summon, Emerald Sa",
+          "displayName": "Wildheart Collection",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.hdog960.aetherdominion.bundle.wildheart",
+      "referenceName": "bundle Wildheart Collection",
+      "type": "NonConsumable"
+    }
+  ],
+  "settings": {
+    "_failTransactionsEnabled": false,
+    "_locale": "en_US",
+    "_storefront": "USA",
+    "_storeKitErrors": []
+  },
+  "subscriptionGroups": [],
+  "version": {
+    "major": 4,
+    "minor": 0
+  }
+}
